@@ -418,68 +418,91 @@ export class PenetrationTestingComponent implements OnInit {
     const msg = input.value.trim();
     if (!msg || !this.currentReportId) return;
   
-    // Add user message to local UI history
     item.chatHistory?.push({ role: 'user', content: msg });
     input.value = '';
   
     const payload = {
       report_id: this.currentReportId,
-      tool: this.activeTab, // e.g., 'nmap'
+      tool: this.activeTab,
       vuln_name: item.vulnerability,
       message: msg
     };
   
-    // Hit the dedicated Metatron Chat endpoint
     this.appService.metatronChat(payload).subscribe({
       next: (res) => {
         item.chatHistory?.push({ role: 'assistant', content: res.answer });
       },
       error: (err) => {
-        item.chatHistory?.push({ role: 'assistant', content: 'Sorry, I encountered an error analyzing this vulnerability.' });
+        item.chatHistory?.push({ role: 'assistant', content: 'Error communicating with Metatron.' });
       }
     });
   }
 
-  // --- EXPORT LOGIC ---
-  getSelectedData() {
-    return Object.keys(this.results).reduce((acc, key) => {
-      const selected = this.results[key].filter(r => r.isSelected);
-      if (selected.length) acc[key] = selected;
-      return acc;
-    }, {} as any);
-  }
-
-  
-  exportToPDF() {
-    if (!this.currentReportId) return;
+  private getSelectedVulnerabilities() {
+    const selectedList: { tool: string, vuln_name: string }[] = [];
     
-    this.appService.exportMetatronPDF(this.currentReportId).subscribe({
-      next: (blob) => {
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Metatron_Report_${this.currentReportId}.pdf`;
-        a.click();
-        window.URL.revokeObjectURL(url);
-      },
-      error: (err) => console.error('PDF Export Failed', err)
+    Object.keys(this.results).forEach(toolKey => {
+      this.results[toolKey].forEach(finding => {
+        if (finding.isSelected) {
+          selectedList.push({
+            tool: toolKey, // e.g., 'nmap'
+            vuln_name: finding.vulnerability
+          });
+        }
+      });
     });
-  }
-  
-  exportToExcel() {
-    if (!this.currentReportId) return;
-  
-    this.appService.exportMetatronExcel(this.currentReportId).subscribe({
-      next: (blob) => {
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Metatron_Report_${this.currentReportId}.xlsx`;
-        a.click();
-        window.URL.revokeObjectURL(url);
-      },
-      error: (err) => console.error('Excel Export Failed', err)
-    });
+    
+    return selectedList;
   }
 
+  
+  exportToPDF(): void {
+    const selected = this.getSelectedVulnerabilities();
+    if (selected.length === 0) {
+      alert('Please select at least one vulnerability to export.');
+      return;
+    }
+  
+    const payload = {
+      report_id: this.currentReportId,
+      vulnerabilities: selected
+    };
+  
+    this.appService.exportSelectedPDF(payload).subscribe({
+      next: (blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Metatron_Selected_Report_${this.currentReportId}.pdf`;
+        a.click();
+        window.URL.revokeObjectURL(url);
+      },
+      error: (err) => console.error('PDF Export Error:', err)
+    });
+  }
+  
+  exportToExcel(): void {
+    const selected = this.getSelectedVulnerabilities();
+    if (selected.length === 0) {
+      alert('Please select at least one vulnerability to export.');
+      return;
+    }
+  
+    const payload = {
+      report_id: this.currentReportId,
+      vulnerabilities: selected
+    };
+  
+    this.appService.exportSelectedExcel(payload).subscribe({
+      next: (blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Metatron_Selected_Report_${this.currentReportId}.xlsx`;
+        a.click();
+        window.URL.revokeObjectURL(url);
+      },
+      error: (err) => console.error('Excel Export Error:', err)
+    });
+  }
 }

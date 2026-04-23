@@ -845,14 +845,14 @@ export class AppService {
     return this.http.get(`${this.baseUrl}/metatron/reports/${reportId}`);
   }
 
-  exportMetatronPDF(reportId: string): Observable<Blob> {
-    const url = `${this.baseUrl}/metatron/export/pdf/${reportId}`;
-    return this.http.get(url, { responseType: 'blob' });
+  exportSelectedPDF(payload: any): Observable<Blob> {
+    const url = `${this.baseUrl}/metatron/export/pdf`;
+    return this.http.post(url, payload, { responseType: 'blob' });
   }
 
-  exportMetatronExcel(reportId: string): Observable<Blob> {
-    const url = `${this.baseUrl}/metatron/export/excel/${reportId}`;
-    return this.http.get(url, { responseType: 'blob' });
+  exportSelectedExcel(payload: any): Observable<Blob> {
+    const url = `${this.baseUrl}/metatron/export/excel`;
+    return this.http.post(url, payload, { responseType: 'blob' });
   }
 
   metatronChat(payload: { report_id: string, tool: string, vuln_name: string, message: string }): Observable<any> {
