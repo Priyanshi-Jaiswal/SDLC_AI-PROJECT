@@ -1,0 +1,34 @@
+.add {
+    height: 8vh;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+
+.button {   
+    margin-right: 1vh;
+    background-color: rgb(31, 49, 71);
+    height: 6vh;
+    color: #f3f3f3;
+}
+
+.ag-theme-quartz {
+    --ag-background-color: rgb(243, 243, 243);
+    --ag-header-background-color: rgb(225, 225, 225);
+    --ag-row-gover-color: rgb(225, 225, 225);
+}
+
+.table {
+    width: 98%;
+    margin: 0 1%;
+    height: 68vh;
+}
+
+::ng-deep .mat-mdc-dialog-inner-container {
+    width: 50vw !important;
+    height: 60vh !important;
+}
+
+::ng-deep .cdk-overlay-pane.mat-mdc-dialog-panel {
+    max-width: 70vw !important;
+}

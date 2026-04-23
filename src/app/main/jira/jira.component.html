@@ -1,0 +1,14 @@
+<div style="width: 98%; margin: 0 1%;">
+    <div class="user">
+        <div>
+            <div class="buttons">
+                <button mat-raised-button class="button" (click)="onAdd()">Add</button>
+                <button mat-raised-button class="button" (click)="onEdit()">Edit</button>
+                <button mat-raised-button class="button" (click)="onDelete()">Delete</button>              
+            </div>
+        </div>
+    </div>
+    <ag-grid-angular class="ag-theme-quartz table" [rowData]="tableViewData" [columnDefs]="colDefs" [pagination]="true"
+        [paginationPageSizeSelector]="paginationPageSizeSelector" (rowSelected)="onRowSelected($event)">
+    </ag-grid-angular>
+</div>

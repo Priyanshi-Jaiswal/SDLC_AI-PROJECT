@@ -1,0 +1,48 @@
+.settings-page-container {
+    display: flex;
+    flex-direction: column;
+    height: 98%;
+  }
+  
+  .header {
+    background-color: #f0f0f0;
+    border-bottom: 1px solid #ccc;
+    padding: 8px 16px;
+    display: flex;
+    justify-content: flex-start; 
+  }
+  
+  .header-tabs {
+    width: 45vw;
+  }
+  
+  .mat-tab-label {
+    min-width: auto;
+    padding: 8px 16px;
+  }
+  
+  .mat-tab-body-wrapper {
+    display: none !important;
+  }
+  
+  .content-area {
+    flex-grow: 1;
+    position: relative;
+  }
+  
+  .tab-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: white;
+  }
+  
+  .mat-tab-label.mat-tab-label-active {
+    background-color: #ddd;
+  }
+  
+  .mat-ink-bar {
+    display: none;
+  }

@@ -1,0 +1,90 @@
+.user {
+    height: 8vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h3 {
+    margin: 0;
+}
+
+.page-container {
+    width: 98%;
+    margin: 0 1%;
+    // height: 100vh;
+    // display: flex;
+    // flex-direction: column;
+    background-color: #f8f9fa;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    // overflow: hidden;
+}
+
+.header-section {
+    background: white;
+    height: 60px;
+    padding: 0 10px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+
+    .title-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        h6 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 500;
+            color: #2c3e50;
+            letter-spacing: 0.5px;
+        }
+    }
+}
+
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0px;
+}
+
+.icon-group {
+    display: flex;
+    align-items: center;
+    padding: 0 2.5px;
+}
+
+.left-group {
+    border-right: 1px solid #ccc;
+}
+
+.middle-group {
+    border-right: 1px solid #ccc;
+}
+
+.button {
+    color: rgb(31, 49, 71);
+}
+
+.ag-theme-quartz {
+    --ag-background-color: rgb(243, 243, 243);
+    --ag-header-background-color: rgb(225, 225, 225);
+    --ag-row-gover-color: rgb(225, 225, 225);
+}
+
+.table {
+    height: 77vh;
+}
+
+::ng-deep .mat-mdc-dialog-inner-container {
+    width: 200vw !important;
+    height: 30vh !important;
+}
+
+::ng-deep .cdk-overlay-pane.mat-mdc-dialog-panel {
+    max-width: 70vw !important;
+}

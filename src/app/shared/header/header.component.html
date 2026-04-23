@@ -1,0 +1,33 @@
+<div class="header">
+    <div class="left">
+      <div class="hamburger mat-button" (click)="toggle()">
+        <mat-icon>menu</mat-icon>
+      </div>
+      <div class="img">
+        <img src="assets/Cognizant_white_logo_icon.png" alt="">
+      </div>
+      <h6>SDLC.ai 2.0</h6>
+    </div>
+    <div class="user">
+      <div class="time">
+        <p>{{ user }}</p>
+        <p>{{ loginDateTime }}</p>
+      </div>
+      <button class="profile" mat-button [matMenuTriggerFor]="menu">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+      <div>
+        <mat-menu #menu="matMenu" class="customize">
+          <div class="menu-item" *ngIf="authService.hasPermission(groups.SETTINGS)" (click)="goToSettingsPage()">
+            <mat-icon class="icons" matTooltip="Settings">settings</mat-icon>
+            <span style="color: rgb(243, 243, 243);">Settings</span>
+          </div>
+          
+          <div (click)="logout()" mat-menu-item>
+            <mat-icon style="color: rgb(243, 243, 243);">cloud_off</mat-icon>
+            <span style="color: rgb(243, 243, 243);">logout</span>
+          </div>
+        </mat-menu>
+      </div>
+    </div>
+  </div>

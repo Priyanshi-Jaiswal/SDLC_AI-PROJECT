@@ -1,0 +1,61 @@
+<div #chatContainer class="chat">
+  <div *ngFor="let chat of chatHistory" class="chatItem">
+    <div class="questionBox">
+      <div class="cognizant">
+        <div class="icon">
+          <mat-icon>account_circle</mat-icon>
+        </div>
+        <div class="question">
+          {{ chat.question }}
+        </div>
+      </div>
+    </div>
+    <div class="answerBox">
+      <div class="cognizant">
+        <img class="img" src="assets/response_icon.png" alt="">
+        <div class="answer-content">
+          <div class="loader" *ngIf="chat.isLoading">
+            <app-loader></app-loader>
+          </div>
+          <ng-container *ngIf="!chat.isLoading">
+            <div *ngFor="let part of chat.answerParts">
+              <ng-container [ngSwitch]="part.type">
+                <div *ngSwitchCase="'text'" class="answer-text">
+                  <span style="white-space: pre-wrap;">{{ part.content }}</span>
+                </div>
+                <div *ngSwitchCase="'code'" class="code-block-container">
+                 
+
+                  <div class="code-actions-container">
+                    <button mat-icon-button class="copy-code-button" (click)="copyCodeToClipboard(part.content)">
+                      <mat-icon>content_copy</mat-icon>
+                    </button>
+                    <button mat-icon-button class="open-in-editor-button" (click)="openCodeInEditor(part)">
+                      <mat-icon>open_in_new</mat-icon>
+                    </button>
+                  </div>
+                  <pre><code>{{ part.content }}</code></pre>
+                </div>
+              </ng-container>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="askMe">
+  <div class="searchBar">
+    <mat-form-field appearance="fill" class="inputFeild">
+      <div class="inp">
+        <mat-icon class="profile">account_circle</mat-icon>
+        <input class="input" matInput placeholder="Enter a prompt here..." [(ngModel)]="searchKeyword"
+          (keyup.enter)="submit()">
+        <div class="send" *ngIf="searchKeyword != ''" (click)="submit()">
+          <mat-icon>send</mat-icon>
+        </div>
+      </div>
+    </mat-form-field>
+  </div>
+</div>

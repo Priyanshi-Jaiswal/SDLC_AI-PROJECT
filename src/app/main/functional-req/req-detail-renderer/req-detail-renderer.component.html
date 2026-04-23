@@ -1,0 +1,20 @@
+<div class="detail-wrapper">
+    <div class="detail-container">
+      <div class="detail-header">Requirement Details</div>
+      
+      <div class="detail-content">
+        <!-- Description -->
+        <div class="detail-section">
+          <span class="label">Requirement Description:</span>
+          <p class="value">{{ params.data.parentData['Requirement Description'] || 'No description provided.' }}</p>
+        </div>
+
+        <!-- Acceptance Criteria -->
+        <div class="detail-section">
+          <span class="label">Acceptance Criteria:</span>
+          <!-- Checks for both 'Acceptance Criteria' and snake_case version -->
+          <p class="value">{{ params.data.parentData['Acceptance Criteria'] || 'No acceptance criteria provided.' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>

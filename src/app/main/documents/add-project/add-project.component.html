@@ -1,0 +1,267 @@
+<!-- <div class="dialog">
+    <div class="row">
+        <h2 mat-dialog-title style="color: seagreen;" class="pl-2">Add Project</h2>
+    </div>
+    <form [formGroup]="projectForm" (ngSubmit)="onSubmit()">
+        <div class="firstLine">
+            <mat-form-field appearance="outline">
+                <mat-label>Project Name</mat-label>
+                <input matInput formControlName="projectName" type="text">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Project Description</mat-label>
+                <input matInput formControlName="projectDescription" type="text">
+            </mat-form-field>
+        </div>
+        <div class="firstLine">
+            <mat-form-field appearance="outline">
+                <mat-label>Git URL</mat-label>
+                <input matInput formControlName="gitUrl" type="url">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Username</mat-label>
+                <input matInput formControlName="username" type="text">
+              </mat-form-field>
+        </div>
+        <div class="firstLine">
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Token</mat-label>
+                <input matInput formControlName="token" type="password">
+              </mat-form-field>
+        </div>
+        <div align="end">
+            <button class="button" mat-button color="warn" type="button" (click)="onClose()">Cancel</button>
+            <button class="button" mat-raised-button color="primary" type="submit"
+                [disabled]="projectForm.invalid">Save</button>
+        </div>
+    </form>
+</div> -->
+
+
+
+
+
+
+
+
+
+
+
+<!-- <div class="dialog-container">
+    <h2 mat-dialog-title>Project Workspace</h2>
+  
+    <mat-tab-group [selectedIndex]="selectedTabIndex" (selectedIndexChange)="onTabChange($event)">
+      
+      <mat-tab label="Import Existing">
+        <div class="tab-content">
+          <p class="tab-instruction">Select a project from your library.</p>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Available Projects</mat-label>
+            <mat-select [(ngModel)]="selectedExistingProject">
+              <mat-option *ngFor="let proj of existingProjects" [value]="proj">
+                {{proj.name}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+  
+          <div mat-dialog-actions align="end">
+            <button mat-button (click)="onClose()">Cancel</button>
+            <button mat-raised-button color="primary" 
+                    [disabled]="!selectedExistingProject" 
+                    (click)="onImport()">Import Project</button>
+          </div>
+        </div>
+      </mat-tab>
+  
+      <mat-tab label="Create New">
+        <ng-template matTabContent>
+          <form [formGroup]="projectForm" (ngSubmit)="onCreate()">
+            <div class="tab-content">
+              
+              <div class="firstLine">
+                <mat-form-field appearance="outline">
+                  <mat-label>Project Name</mat-label>
+                  <input matInput formControlName="projectName" type="text">
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>Project Description</mat-label>
+                  <input matInput formControlName="projectDescription" type="text">
+                </mat-form-field>
+              </div>
+  
+              <div class="firstLine">
+                <mat-form-field appearance="outline">
+                  <mat-label>Git URL</mat-label>
+                  <input matInput formControlName="gitUrl" type="url">
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>Username</mat-label>
+                  <input matInput formControlName="username" type="text">
+                </mat-form-field>
+              </div>
+  
+              <div class="firstLine">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Token</mat-label>
+                  <input matInput formControlName="token" type="password">
+                </mat-form-field>
+              </div>
+  
+              <div mat-dialog-actions align="end">
+                <button mat-button type="button" (click)="onClose()">Cancel</button>
+                <button mat-raised-button color="primary" type="submit" 
+                        [disabled]="projectForm.invalid">Save Project</button>
+              </div>
+  
+            </div>
+          </form>
+        </ng-template>
+      </mat-tab>
+  
+    </mat-tab-group>
+  </div> -->
+
+
+
+
+
+
+
+
+  <div class="dialog-wrapper">
+    <h2 mat-dialog-title>Project Workspace Setup</h2>
+  
+    <mat-tab-group (selectedIndexChange)="onTabChange($event)">
+      
+      <mat-tab label="Import Existing">
+        <div class="tab-pane">
+          <p class="instruction">Open a project already saved on the server.</p>
+          
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Library Projects</mat-label>
+            <mat-select [(ngModel)]="selectedExistingProject">
+              <mat-option *ngFor="let proj of existingProjects" [value]="proj">
+                {{proj.name}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+  
+          <div class="actions">
+            <button mat-button (click)="onClose()">Cancel</button>
+            <button mat-raised-button color="primary" [disabled]="!selectedExistingProject" (click)="onImport()">Open Project</button>
+          </div>
+        </div>
+      </mat-tab>
+  
+      <mat-tab label="Clone Repository">
+        <form [formGroup]="projectForm" (ngSubmit)="onSubmitGit()">
+          <div class="tab-content">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Git Repository URL</mat-label>
+              <input matInput formControlName="gitUrl" placeholder="https://github.com/user/repo.git">
+            </mat-form-field>
+  
+            <div class="grid-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Local Workspace Name</mat-label>
+                <input matInput formControlName="projectName">
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>GitHub Username</mat-label>
+                <input matInput formControlName="username">
+              </mat-form-field>
+            </div>
+  
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Personal Access Token (PAT)</mat-label>
+              <input matInput formControlName="token" type="password">
+              <mat-hint>Needed for private repositories</mat-hint>
+            </mat-form-field>
+  
+            <div mat-dialog-actions align="end">
+              <button mat-button type="button" (click)="onClose()">Cancel</button>
+              <button mat-raised-button color="primary" type="submit" [disabled]="projectForm.invalid" (click)="onImport()">Clone & Open</button>
+            </div>
+          </div>
+        </form>
+      </mat-tab>
+  
+      <!-- <mat-tab label="New Repository">
+        <form [formGroup]="projectForm" (ngSubmit)="onSubmitGit()">
+          <div class="tab-content">
+            <div class="grid-row">
+              <mat-form-field appearance="outline">
+                <mat-label>New Repository Name</mat-label>
+                <input matInput formControlName="projectName">
+              </mat-form-field>
+              <div class="checkbox-col">
+                <mat-checkbox formControlName="isPrivate">Private Repository</mat-checkbox>
+                <mat-checkbox formControlName="initReadme">Add README.md</mat-checkbox>
+              </div>
+            </div>
+  
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Description (Optional)</mat-label>
+              <textarea matInput formControlName="projectDescription"></textarea>
+            </mat-form-field>
+  
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Personal Access Token (PAT)</mat-label>
+              <input matInput formControlName="token" type="password">
+              <mat-hint>Requires 'repo' permissions to create</mat-hint>
+            </mat-form-field>
+  
+            <div mat-dialog-actions align="end">
+              <button mat-button type="button" (click)="onClose()">Cancel</button>
+              <button mat-raised-button color="primary" type="submit" [disabled]="projectForm.invalid">Create on GitHub</button>
+            </div>
+          </div>
+        </form>
+      </mat-tab> -->
+
+
+      <mat-tab label="New Repository">
+        <form [formGroup]="projectForm">
+          <div class="tab-content">
+            
+            <div class="grid-row">
+              <mat-form-field appearance="outline" class="flex-grow">
+                <mat-label>New Repository Name</mat-label>
+                <input matInput formControlName="projectName" placeholder="Git_IAC">
+              </mat-form-field>
+      
+              <div class="checkbox-group">
+                <mat-checkbox formControlName="isPrivate">Private Repository</mat-checkbox>
+                <mat-checkbox formControlName="initReadme">Add README.md</mat-checkbox>
+              </div>
+            </div>
+      
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Description (Optional)</mat-label>
+              <textarea matInput formControlName="projectDescription" rows="3" 
+                        placeholder="Creating new repository in Github"></textarea>
+            </mat-form-field>
+      
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Personal Access Token (PAT)</mat-label>
+              <input matInput formControlName="token" type="password">
+              <mat-hint>Requires 'repo' permissions to create</mat-hint>
+            </mat-form-field>
+      
+            <div mat-dialog-actions align="end" class="action-buttons">
+              <button mat-button (click)="onClose()" class="cancel-text">Cancel</button>
+              <button mat-raised-button 
+                      color="primary" 
+                      type="submit"                
+                      class="rounded-btn"
+                      [disabled]="projectForm.invalid" 
+                      (click)="onSubmitGit()">
+                Create on GitHub
+              </button>
+            </div>
+          </div>
+        </form>
+      </mat-tab>
+  
+    </mat-tab-group>
+  </div>

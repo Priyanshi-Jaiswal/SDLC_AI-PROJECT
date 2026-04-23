@@ -1,0 +1,197 @@
+<div class="page-container">
+
+    <div class="header-section">
+        <div class="title-group">
+            <button mat-icon-button (click)="goBack()" matTooltip="Back">
+                <mat-icon>arrow_back</mat-icon>
+            </button>
+            <h6>DESIGN DOCUMENT</h6>
+        </div>
+    </div>
+
+    <div class="tabs-container">
+        <div class="tab" [class.active]="activeTab === 'documents'" (click)="switchTab('documents')">
+            <mat-icon class="tab-icon">folder_open</mat-icon> Documents
+        </div>
+        <div class="tab" [class.active]="activeTab === 'requirements'" (click)="switchTab('requirements')">
+            <mat-icon class="tab-icon">checklist</mat-icon> Requirements
+        </div>
+        <div class="tab" [class.active]="activeTab === 'editor'" (click)="switchTab('editor')">
+            <mat-icon class="tab-icon">edit_document</mat-icon> Generated Document
+        </div>
+    </div>
+
+    <div class="tab-content">
+
+        <div *ngIf="activeTab === 'documents'" class="tab-pane fade-in">
+            <div class="doc-list-wrapper">
+                <table class="simple-table">
+                    <thead>
+                        <tr>
+                            <th>Document Title</th>
+                            <th>Project</th>
+                            <th>BR ID</th>
+                            <th>Version</th>
+                            <th>Date Created</th>
+                            <th class="text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let doc of existingDocuments">
+                            <td class="fw-bold">{{doc.title}}</td>
+                            <td>{{doc.project}}</td>
+                            <td>{{doc.br_id}}</td>
+                            <td>v{{doc.version}}</td>
+                            <td>{{doc.date}}</td>
+                            <td class="text-right">
+                                <button class="btn-action open" (click)="openDocument(doc)" matTooltip="View/Edit">
+                                    <mat-icon>visibility</mat-icon>
+                                </button>
+                                <button class="btn-action download" (click)="downloadDocument(doc)"
+                                    matTooltip="Download DOCX">
+                                    <mat-icon>download</mat-icon>
+                                </button>
+                                <button mat-icon-button color="warn" (click)="deleteDocument(doc)"
+                                    matTooltip="Delete Document">
+                                    <mat-icon>delete_forever</mat-icon>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr *ngIf="existingDocuments.length === 0">
+                            <td colspan="6" class="empty-row">No documents found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div *ngIf="activeTab === 'requirements'" class="tab-pane fade-in">
+
+            <div class="action-bar">
+                <button mat-raised-button color="primary" class="generate-btn" (click)="onGenerateDocument()"
+                    [disabled]="isLoading">
+                    <mat-icon *ngIf="!isLoading">auto_awesome</mat-icon>
+                    <mat-spinner *ngIf="isLoading" diameter="20" color="accent"></mat-spinner>
+                    <span *ngIf="!isLoading"> Generate Document</span>
+                    <span *ngIf="isLoading"> Processing...</span>
+                </button>
+            </div>
+
+            <div class="custom-ag-table" *ngIf="data">
+                <div class="table-row header-row">
+                    <div class="col-icon"></div>
+                    <div class="col-text col-project">PROJECT</div>
+                    <div class="col-text col-br-id">BR ID</div>
+                    <div class="col-text col-title">TITLE</div>
+                    <div class="col-text col-epic-id">JIRA</div>
+                </div>
+
+                <div class="table-body">
+                    <div class="table-row data-row level-1-row" (click)="toggleBR()"
+                        [class.selected-row]="isBrExpanded">
+                        <div class="col-icon">
+                            <mat-icon>{{ isBrExpanded ? 'expand_more' : 'chevron_right' }}</mat-icon>
+                        </div>
+                        <div class="col-text col-project">{{data.Project}}</div>
+                        <div class="col-text col-br-id">{{data.BR?.id}}</div>
+                        <div class="col-text col-title fw-bold">{{data.BR?.title}}</div>
+                        <div class="col-text col-epic-id">
+                            <a *ngIf="data.BR?.jira_url" [href]="data.BR?.jira_url" target="_blank" class="link">
+                                {{data.BR?.jira_id}}
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="expansion-panel level-1" *ngIf="isBrExpanded">
+                        <div class="details-grid">
+                            <div class="detail-item full">
+                                <label>Business Objective</label>
+                                <p>{{data.BR?.business_objective}}</p>
+                            </div>
+                        </div>
+
+                        <div class="sub-header-row">
+                            <div class="col-check">Select</div>
+                            <div class="col-icon"></div>
+                            <div class="col-text col-fr-id">FR ID</div>
+                            <div class="col-text col-fr-desc">Description</div>
+                        </div>
+
+                        <div *ngFor="let fr of data.fr">
+                            <div class="table-row data-row sub-row" (click)="toggleFR(fr)"
+                                [class.selected-row]="fr.isExpanded">
+                                <div class="col-check" (click)="$event.stopPropagation()">
+                                    <mat-checkbox [(ngModel)]="fr.selected" (change)="toggleSelectFR(fr, $event)"
+                                        color="primary"></mat-checkbox>
+                                </div>
+                                <div class="col-icon">
+                                    <mat-icon class="small-icon">{{ fr.isExpanded ? 'expand_more' : 'chevron_right'
+                                        }}</mat-icon>
+                                </div>
+                                <div class="col-text col-fr-id">{{fr.id}}</div>
+                                <div class="col-text col-fr-desc">{{fr.description}}</div>
+                            </div>
+
+                            <div class="expansion-panel level-2" *ngIf="fr.isExpanded">
+                                <div class="details-grid">
+                                    <div class="detail-item full"><label>Criteria</label>
+                                        <p>{{fr.criteria}}</p>
+                                    </div>
+                                </div>
+
+                                <div *ngFor="let us of fr.us">
+                                    <div class="table-row data-row sub-row-deep" (click)="toggleUS(us)">
+                                        <div class="col-check" (click)="$event.stopPropagation()">
+                                            <mat-checkbox [(ngModel)]="us.selected"
+                                                (change)="toggleSelectUS(us, $event)" color="primary"></mat-checkbox>
+                                        </div>
+                                        <div class="col-text col-us-summary">{{us.summary}}</div>
+                                    </div>
+
+                                    <div class="expansion-panel level-3" *ngIf="us.isExpanded">
+                                        <div class="details-grid">
+                                            <div class="detail-item full"><label>Acceptance Criteria</label>
+                                                <p>{{us.description}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div *ngIf="!fr.us?.length" class="no-data">No User Stories linked.</div>
+                            </div>
+                        </div>
+                        <div *ngIf="!data.fr?.length" class="no-data">No Functional Requirements found.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="!data" class="empty-state">
+                <p>No project data loaded. Please go back and select a project.</p>
+            </div>
+        </div>
+
+        <div *ngIf="activeTab === 'editor'" class="tab-pane fade-in editor-pane">
+            <div *ngIf="!generatedDocData" class="empty-state">
+                <mat-icon class="large-icon">edit_note</mat-icon>
+                <h3>Ready to Edit</h3>
+                <p>Go to the <b>Requirements</b> tab to generate a new document, <br>or select one from the
+                    <b>Documents</b> tab.</p>
+            </div>
+
+            <div *ngIf="generatedDocData" class="editor-wrapper">
+                <div class="editor-actions"
+                    style="margin-bottom: 10px; display: flex; justify-content: flex-end; align-items: center;">
+                    <button mat-raised-button color="primary" (click)="onSaveDocument()" [disabled]="isLoading">
+                        <mat-icon>save</mat-icon>
+                        {{ isLoading ? 'Saving...' : 'Save Changes' }}
+                    </button>
+                </div>
+
+                <app-document-editor [docData]="generatedDocData" 
+                (contentSaved)="handleEditorUpdate($event)"
+                (editModeChange)="isEditorActive = $event">
+                </app-document-editor>
+            </div>
+        </div>
+
+    </div>
+</div>

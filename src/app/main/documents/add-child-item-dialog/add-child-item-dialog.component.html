@@ -1,0 +1,41 @@
+<h2 mat-dialog-title>{{ dialogTitle }}</h2>
+<mat-dialog-content class="dialog-content">
+  <form [formGroup]="addItemForm">
+    <!-- Input for Folder Name -->
+    <ng-container *ngIf="data.itemType === 'folder'">
+      <mat-form-field appearance="outline">
+        <mat-label>Folder Name</mat-label>
+        <input matInput formControlName="itemName" placeholder="e.g., My Subfolder" required>
+        <mat-error *ngIf="addItemForm.get('itemName')?.hasError('required') && addItemForm.get('itemName')?.touched">
+          Folder Name is required
+        </mat-error>
+      </mat-form-field>
+    </ng-container>
+
+    <!-- Inputs for File Name and Extension -->
+    <ng-container *ngIf="data.itemType === 'file'">
+      <mat-form-field appearance="outline">
+        <mat-label>File Name</mat-label>
+        <input matInput formControlName="fileName" placeholder="e.g., my-document" required>
+        <mat-error *ngIf="addItemForm.get('fileName')?.hasError('required') && addItemForm.get('fileName')?.touched">
+          File Name is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Extension</mat-label>
+        <mat-select formControlName="fileExtension" required>
+          <mat-option *ngFor="let ext of availableExtensions" [value]="ext">{{ext}}</mat-option>
+        </mat-select>
+        <mat-error
+          *ngIf="addItemForm.get('fileExtension')?.hasError('required') && addItemForm.get('fileExtension')?.touched">
+          Extension is required
+        </mat-error>
+      </mat-form-field>
+    </ng-container>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onAdd()" [disabled]="!addItemForm.valid">Add</button>
+</mat-dialog-actions>

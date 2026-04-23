@@ -1,0 +1,79 @@
+ul {   
+    padding-left: 0px;
+}
+
+li {    
+    list-style-type: none; 
+    padding: 10px;
+    cursor: pointer;
+    line-height: 24px;
+    position: relative;
+    margin: 5px 0;
+    font-size: large;
+    font-weight: 500;
+    color: rgb(243, 243, 243);
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+    &:hover {
+        background: rgb(211, 211, 211);
+        border-radius: 24px;    
+        color: rgb(8, 11, 32);
+    }
+
+    &:hover mat-icon {
+        color: rgb(8, 11, 32);
+    }
+
+    .label {
+        padding-left: 10%;
+        line-height: 28px;        
+        display: flex;
+        align-items: center; 
+    }
+
+    &:hover .sub-menu {
+        display: block;
+    }
+}
+
+.active {
+    background: rgb(211, 211, 211);
+    border-radius: 24px;    
+    color: rgb(8, 11, 32);
+}
+
+.expand-icon {
+    cursor: pointer;
+    margin-left: 15px; 
+}
+
+.expand-icon-sm {
+    cursor: pointer;  
+    margin-left: -10px;  
+}
+
+.user {
+    display: flex;
+}
+
+.subMenu {
+    margin-left: 3rem;
+}
+
+.subMenu-sm {
+    margin-left: 1.5rem;
+    padding-left: 0.9rem;
+}
+
+.sub-subMenu {
+    margin-left: 6rem;
+}
+
+.sub-subMenu-sm {
+    margin-left: 3rem;
+    padding-left: 1.8rem;
+}
+
+.icons {
+    margin-right: 1rem;
+}

@@ -1,0 +1,88 @@
+<div class="dialog">
+    <div class="row">
+        <h2 mat-dialog-title class="dialog-title">
+            {{ isEditMode ? 'Edit Requirements' : 'New Requirements' }}
+        </h2>
+    </div>
+
+    <mat-dialog-content> 
+        <form [formGroup]="requirementForm">
+            <div class="firstLine">
+                <mat-form-field appearance="fill">
+                    <mat-label class="selected-option" id="project">Project</mat-label>
+                    <mat-select style="font-size: small; padding-left: 0.7rem;" formControlName="project">
+                        <mat-option *ngFor="let value of projects" [value]="value"
+                            style="font-size: small;">{{value.title
+                            }}</mat-option>
+                    </mat-select>
+                </mat-form-field> 
+
+                <mat-form-field appearance="outline">
+                    <mat-label>BR ID</mat-label>
+                    <input matInput formControlName="reqId">
+                </mat-form-field>
+            </div>
+
+            <mat-form-field appearance="outline" class="form-field-full userstory-segment">
+                <mat-label>Title</mat-label>
+                <textarea matInput formControlName="title"></textarea>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field-full userstory-segment">
+                <mat-label>Business Requirement</mat-label>
+                <textarea matInput formControlName="businessReq"></textarea>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field-full userstory-segment">
+                <mat-label>Business Objective</mat-label>
+                <textarea matInput formControlName="businessObj"></textarea>
+            </mat-form-field>
+
+            <mat-radio-group class="form-field-full userstory-segment" 
+                             formControlName="sourceType" 
+                             aria-label="Select source type">
+                <mat-radio-button value="url" style="margin-right: 20px;">URL</mat-radio-button>
+                <mat-radio-button value="file">Upload File</mat-radio-button>
+            </mat-radio-group>
+
+            <mat-form-field *ngIf="requirementForm.get('sourceType')?.value === 'url'"
+                            appearance="outline" 
+                            class="form-field-full userstory-segment">
+                <mat-label>Source URL</mat-label>
+                <input matInput formControlName="sourceUrl" placeholder="https://example.com/spec.yaml">
+            </mat-form-field>
+
+            <div *ngIf="requirementForm.get('sourceType')?.value === 'file'"
+                 class="form-field-full userstory-segment file-input-container">
+                
+                <input type="file" 
+                       hidden 
+                       #fileInput 
+                       (change)="onFileSelected($event)"
+                       accept=".yaml, .yml">
+
+                <button mat-stroked-button type="button" (click)="fileInput.click()">
+                    <mat-icon>attach_file</mat-icon>
+                    {{ isEditMode ? 'Choose New File' : 'Choose YAML File' }}
+                </button>
+
+                <span *ngIf="selectedFileName" class="file-name">{{ selectedFileName }}</span>
+                <span *ngIf="!selectedFileName && isEditMode && existingFileName" class="file-name file-name-existing">
+                    (Current: {{ existingFileName }})
+                  </span>
+                  <span *ngIf="!selectedFileName && (!isEditMode || !existingFileName)" class="file-name">
+                    No file chosen
+                  </span>
+            </div>
+
+        </form>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+            <button class="button" mat-button color="warn" type="button" (click)="onClose()">Cancel</button>
+            <button class="button" mat-raised-button color="primary" type="submit" (click)="onSubmit()" [disabled]="requirementForm.invalid">
+                {{ isEditMode ? 'Update' : 'Save' }}
+            </button>
+    </mat-dialog-actions>
+
+</div>

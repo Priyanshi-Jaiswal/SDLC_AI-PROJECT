@@ -1,0 +1,43 @@
+<div class="page-container">
+    <div class="header-section">
+        <div class="title-group">
+            <h6>{{ pageTitle | uppercase }}</h6>
+        </div>
+
+        <div class="buttons">
+            <div class="icon-group left-group">
+                <button mat-icon-button class="button" (click)="onGenerate()" matTooltip="Generate US">
+                    <mat-icon>restore_page</mat-icon>
+                </button>
+            </div>
+
+            <div class="icon-group middle-group">
+                <button mat-icon-button class="button" (click)="onCreate()" matTooltip="Create">
+                    <mat-icon>add_box</mat-icon>
+                </button>
+                <button mat-icon-button class="button" (click)="onEdit()" matTooltip="Edit">
+                    <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button class="button" (click)="onDelete()" matTooltip="Delete">
+                    <mat-icon>delete_forever</mat-icon>
+                </button>
+            </div>
+
+            <div class="icon-group right-group">
+                <button mat-icon-button class="button" (click)="downloadPDF()" matTooltip="Export to pdf">
+                    <mat-icon>picture_as_pdf</mat-icon>
+                </button>
+                <button mat-icon-button class="button" (click)="exportToExcel()" matTooltip="Export to Excel">
+                    <mat-icon>grid_on</mat-icon>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <ag-grid-angular class="ag-theme-quartz table" [rowData]="rowData" [columnDefs]="colDefs" [pagination]="true"
+        [rowSelection]="rowSelection" [paginationPageSizeSelector]="paginationPageSizeSelector"
+        (gridReady)="onGridReady($event)" (rowSelected)="onRowSelected($event)" (rowClicked)="onRowClicked($event)"
+        (cellClicked)="onCellClicked($event)" (filterChanged)="onFilterChanged($event)"
+        [isFullWidthRow]="isFullWidthRow" [fullWidthCellRenderer]="fullWidthCellRenderer" [getRowHeight]="getRowHeight">
+    </ag-grid-angular>
+</div>

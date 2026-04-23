@@ -1,0 +1,37 @@
+<!-- <div style="width: 98%; margin: 0 1%;">
+    <div class="user">
+        <div class="userstory">
+            <h6>TEST CASES</h6> 
+        </div> -->
+
+<div class="page-container">
+    <div class="header-section">
+        <div class="title-group">
+            <h6>TEST CASES</h6>
+        </div>
+
+        <div>
+            <div class="buttons">
+                <div class="icon-group left-group">
+                    <button mat-icon-button class="button" (click)="onLoadClick()" matTooltip="Load">
+                        <mat-icon>restore_page</mat-icon>
+                    </button>
+                </div>
+
+                <div class="icon-group middle-group">
+                    <button mat-icon-button class="button" (click)="onCreate()" matTooltip="Create">
+                        <mat-icon>add_box</mat-icon>
+                    </button>
+                    <button mat-icon-button class="button" (click)="onDelete()" matTooltip="Delete">
+                        <mat-icon>delete_forever</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ag-grid-angular class="ag-theme-quartz table" [rowData]="testcases" [columnDefs]="colDefs" [pagination]="true"
+        [rowSelection]="rowSelection" [paginationPageSizeSelector]="paginationPageSizeSelector"
+        (rowSelected)="onRowSelected($event)">
+    </ag-grid-angular>
+</div>

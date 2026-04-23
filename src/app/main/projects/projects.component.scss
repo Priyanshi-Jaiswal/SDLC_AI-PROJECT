@@ -1,0 +1,87 @@
+.user {
+    height: 8vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h3 {
+    margin: 0;
+}
+
+.page-container {
+    width: 98%;
+    margin: 0 1%;
+    // height: 100vh;
+    // display: flex;
+    // flex-direction: column;
+    background-color: #f8f9fa;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    // overflow: hidden;
+}
+
+.header-section {
+    background: white;
+    height: 60px;
+    padding: 0 10px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    
+    .title-group {
+        display: flex; align-items: center; gap: 10px;
+        h6 { margin: 0; font-size: 16px; font-weight: 500; color: #2c3e50; letter-spacing: 0.5px; }
+    }
+}
+
+.buttons {
+    display: flex; 
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0px;
+}
+
+.icon-group {
+    display: flex; // Make each group a flex container
+    align-items: center; // Vertically align buttons within the group
+    padding: 0 2.5px; // Add some horizontal padding inside each group, adjust as needed
+}
+
+.left-group {
+    border-right: 1px solid #ccc; // Border after the "Load" icon group
+    // padding-right: 10px; // Add more padding to separate from the border
+    // margin-right: 10px; // Margin after the border
+}
+
+.middle-group {
+    border-right: 1px solid #ccc; // Border after the "Create", "Edit" icon group
+    // padding-right: 10px; // Add more padding to separate from the border
+    // margin-right: 10px; // Margin after the border
+}
+
+.button {
+    // background-color: #f3f3f3;;
+    color:  rgb(31, 49, 71);
+    // margin: 1px 0 0 1px;
+}    
+
+.ag-theme-quartz {
+    --ag-background-color: rgb(243, 243, 243);
+    --ag-header-background-color: rgb(225, 225, 225);
+    --ag-row-gover-color: rgb(225, 225, 225);
+}
+
+.table {
+    height: 77vh;
+}
+
+::ng-deep .mat-mdc-dialog-inner-container {
+    width: 50vw !important;
+    height: 40vh !important;
+}
+
+::ng-deep .cdk-overlay-pane.mat-mdc-dialog-panel {
+    max-width: 70vw !important;
+}

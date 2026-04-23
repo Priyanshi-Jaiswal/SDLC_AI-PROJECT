@@ -1,0 +1,49 @@
+<div class="dialog">
+  <div class="row">
+    <h2 mat-dialog-title style="color: seagreen;" class="pl-2">Save Generated File As...</h2>
+  </div>
+  <form [formGroup]="saveForm">
+    <div class="firstLine">
+      <mat-form-field appearance="outline" class="full-width-input">
+        <mat-label>Select Project</mat-label>
+        <mat-select formControlName="selectedProject" (selectionChange)="onProjectChange($event)">
+          <mat-option *ngFor="let projectName of projectNames" [value]="projectName">
+            {{ projectName }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="saveForm.get('selectedProject')?.invalid && saveForm.get('selectedProject')?.touched">
+          Project selection is required.
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="firstLine">
+      <mat-form-field appearance="outline" class="full-width-input">
+        <mat-label>Select Folder</mat-label>
+        <mat-select formControlName="selectedFolder">
+          <mat-option *ngFor="let folderPath of currentProjectFolders" [value]="folderPath">
+            {{ folderPath }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="saveForm.get('selectedFolder')?.invalid && saveForm.get('selectedFolder')?.touched">
+          Folder selection is required.
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="firstLine">
+      <mat-form-field appearance="outline" class="full-width-input">
+        <mat-label>File Name</mat-label>
+        <input matInput formControlName="fileName" placeholder="e.g., my-new-service.ts" required>
+        <mat-error *ngIf="saveForm.get('fileName')?.invalid && saveForm.get('fileName')?.touched">
+          File name is required.
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div align="end">
+      <button class="button" mat-button color="warn" type="button" (click)="onCancel()">Cancel</button>
+      <button class="button" mat-raised-button color="primary" type="submit" (click)="onSave()"
+        [disabled]="saveForm.invalid">Save</button>
+    </div>
+  </form>
+</div>

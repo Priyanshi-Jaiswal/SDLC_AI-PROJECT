@@ -1,0 +1,112 @@
+<div class="dialog">
+
+    <h2 mat-dialog-title class="dialog-title">
+        {{ isEditMode ? 'Edit User Story' : 'New User Story' }}
+        
+        <ng-container *ngIf="isEditMode && data.jiraid">
+            <span class="separator">|</span>
+            (<a [href]="jiraLink?.url" target="_blank" class="clickable-jira-id" 
+                matTooltip="Open JIRA Issue in new tab">{{ jiraLink?.key }}</a>)
+        </ng-container>
+    </h2>
+
+    <mat-dialog-content>
+        <form [formGroup]="userStoryForm" (ngSubmit)="onSubmit()">
+
+            <div class="firstLine">
+                <mat-form-field appearance="fill" class="project">
+                    <mat-label class="selected-option" id="project">Project</mat-label>
+                    <mat-select (selectionChange)="onProjectChange($event)" formControlName="project">
+                        <mat-option *ngFor="let value of projects" [value]="value">
+                            {{ value.title }}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="userStoryForm.get('project')?.hasError('required')">Project is required.</mat-error>
+                </mat-form-field>
+
+
+                <mat-form-field appearance="fill" class="epic">
+                    <mat-label class="selected-option" id="epic">FR Epic ID</mat-label>
+                    <mat-select formControlName="fr_id" [disabled]="!userStoryForm.get('project')?.value || isEditMode"> 
+                        <mat-option [value]="null">-- None --</mat-option>
+                        
+                        <mat-option *ngFor="let fr of functionalRequirements" [value]="fr.jira_id">
+                            {{ fr.jira_id }} ({{ fr['Req ID'] }})
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+
+              <mat-form-field appearance="outline" class="form-field-full userstory-segment">
+                <mat-label>Requirement Description</mat-label>
+                <input matInput formControlName="frTitle" [readonly]="true">
+              </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field-full userstory-segment">
+                <mat-label>As a</mat-label>
+                <textarea matInput formControlName="asA" placeholder="guest shopper,"></textarea>
+                <mat-error *ngIf="userStoryForm.get('asA')?.hasError('required')">"As a" section is required.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field-full userstory-segment">
+                <mat-label>I want to</mat-label>
+                <textarea matInput formControlName="iWantTo" placeholder="add a product to my shopping cart..."></textarea>
+                <mat-error *ngIf="userStoryForm.get('iWantTo')?.hasError('required')">"I want to" section is required.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field-full userstory-segment">
+                <mat-label>So that</mat-label>
+                <textarea matInput formControlName="soThat" placeholder="I can quickly purchase an item..."></textarea>
+            </mat-form-field>
+
+            <div class="acceptance-criteria-section">
+                <h3 class="ac-heading">Acceptance Criteria:</h3>
+                
+                <div formArrayName="scenarios" *ngFor="let scenarioControl of scenarios.controls; let i = index; let last = last">
+                    <div [formGroupName]="i" class="scenario-group">
+                        <mat-form-field appearance="outline" class="form-field-full scenario-input">
+                            <mat-label>Scenario {{ i + 1 }}</mat-label>
+                            <textarea 
+                                matInput 
+                                formControlName="description"
+                                placeholder="Scenario {{ i + 1 }}: Given..., When..., Then...">
+                            </textarea>
+                        </mat-form-field>
+                        <div class="scenario-actions">
+                            
+                            <button 
+                                mat-icon-button 
+                                (click)="addScenario()" 
+                                color="primary" 
+                                matTooltip="Add another scenario" 
+                                type="button" 
+                                *ngIf="last"> 
+                                <mat-icon>add_circle_outline</mat-icon>
+                            </button>
+                            
+                            <button 
+                                mat-icon-button 
+                                (click)="removeScenario(i)" 
+                                color="warn" 
+                                matTooltip="Remove this scenario" 
+                                *ngIf="scenarios.length > 1" 
+                                type="button">
+                                <mat-icon>remove_circle_outline</mat-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+        <button class="button" mat-button color="warn" type="button" (click)="onClose()">Cancel</button>
+        <button class="button" mat-raised-button color="primary" type="submit"
+            [disabled]="userStoryForm.invalid" (click)="onSubmit()">
+            {{ isEditMode ? 'Update' : 'Save' }} 
+        </button>
+    </mat-dialog-actions>
+</div>

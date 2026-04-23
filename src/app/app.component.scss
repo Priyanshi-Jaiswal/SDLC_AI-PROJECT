@@ -1,0 +1,30 @@
+.mainContent {
+    width: 100vw;
+    height: 88vh;
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+    margin-bottom: -1.5rem;
+}
+
+.sideNav {
+    width: 20vw;
+    height: 87vh;
+    background-color: rgb(31, 49, 71);
+    overflow: auto;
+}
+
+.sideNav-sm {
+    width: 9vw;
+    height: 87vh;
+    background-color: rgb(31, 49, 71);
+    overflow: auto;
+}
+
+.content {
+    width: 84vw;
+}
+
+.content-sm {
+    width: 94.5vw;
+}

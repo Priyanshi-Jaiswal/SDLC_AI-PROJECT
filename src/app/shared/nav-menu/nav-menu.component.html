@@ -1,0 +1,216 @@
+<div *ngIf="isShowSideNav">
+    <ul>
+        <li class="user" *ngIf="authService.hasPermission(perms.ASK_ME)" [ngClass]="{ 'active': selectedMenu === '/askMe' }">
+            <div class="label" (click)="askMe()">
+                <mat-icon class="icons"> chat_bubble_outline</mat-icon> Ask Me
+            </div>
+        </li>
+
+        <li class="user" *ngIf="authService.hasPermission(perms.MY_WORKSPACE)" [ngClass]="{ 'active': selectedMenu === '/workSpace' }">
+            <div class="label" (click)="myWorkSpace()">
+                <mat-icon class="icons">home</mat-icon> My Workspace
+            </div>
+            <mat-icon class="expand-icon" (click)="isShowWorkSpaceSubMenu = !isShowWorkSpaceSubMenu">{{
+                isShowWorkSpaceSubMenu ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </li>
+
+        <li class="user subMenu" *ngIf="isShowWorkSpaceSubMenu && authService.hasPermission(perms.PROJECTS)" [ngClass]="{ 'active': selectedMenu === '/projects' }">
+            <div class="label" (click)="projects()">
+                <mat-icon class="icons">folder_open</mat-icon> Projects
+            </div>
+        </li>
+
+        <li class="user subMenu" *ngIf="isShowWorkSpaceSubMenu && authService.hasPermission(perms.PLANNING)">
+            <div class="label">
+                <mat-icon class="icons">task</mat-icon> Planning
+            </div>
+            <mat-icon class="expand-icon" (click)="isShowReqSubMenu = !isShowReqSubMenu">{{
+                isShowReqSubMenu ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </li>
+
+        <li class="user subMenu sub-subMenu" [ngClass]="{ 'active': selectedMenu === '/businessReq' }"
+            *ngIf="isShowReqSubMenu && isShowWorkSpaceSubMenu && authService.hasPermission(perms.BUSINESS_REQ)">
+            <div class="label" (click)="businessReq()">
+                <mat-icon class="icons">list_alt</mat-icon> Business Req
+            </div>
+        </li>
+
+        <li class="user subMenu sub-subMenu" [ngClass]="{ 'active': selectedMenu === '/functionalReq' }"
+            *ngIf="isShowReqSubMenu && isShowWorkSpaceSubMenu && authService.hasPermission(perms.FUNCTIONAL_REQ)">
+            <div class="label" (click)="functionalReq()">
+                <mat-icon class="icons">assignment</mat-icon> Functional Req
+            </div>
+        </li>
+
+        <li class="user subMenu sub-subMenu" [ngClass]="{ 'active': selectedMenu === '/userStory' }"
+            *ngIf="isShowReqSubMenu && isShowWorkSpaceSubMenu && authService.hasPermission(perms.USER_STORY)">
+            <div class="label" (click)="userStory()">
+                <mat-icon class="icons">sticky_note_2</mat-icon> User Story
+            </div>
+        </li>
+
+        <li class="user subMenu" *ngIf="isShowWorkSpaceSubMenu && authService.hasPermission(perms.DESIGN)">
+            <div class="label">
+                <mat-icon class="icons">design_services</mat-icon> Design
+            </div>
+            <mat-icon class="expand-icon" (click)="isShowDesignSubMenu = !isShowDesignSubMenu">{{
+                isShowDesignSubMenu ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </li>
+
+        <li class="user subMenu sub-subMenu" [ngClass]="{ 'active': selectedMenu === '/designDocument' }"
+            *ngIf="isShowDesignSubMenu && isShowWorkSpaceSubMenu && authService.hasPermission(perms.DESIGN_DOCUMENT)">
+            <div class="label" (click)="designDocument()">
+                <mat-icon class="icons">description</mat-icon> Design Document
+            </div>
+        </li>
+
+        <li class="user subMenu" *ngIf="isShowWorkSpaceSubMenu && authService.hasPermission(perms.DEVELOPMENT)">
+            <div class="label">
+                <mat-icon class="icons">developer_mode</mat-icon> Development
+            </div>
+            <mat-icon class="expand-icon" (click)="isShowDevSubMenu = !isShowDevSubMenu">{{
+                isShowDevSubMenu ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </li>
+
+        <li class="user subMenu sub-subMenu" [ngClass]="{ 'active': selectedMenu === '/dashboard' }"
+            *ngIf="isShowDevSubMenu && isShowWorkSpaceSubMenu && authService.hasPermission(perms.REPO)">
+            <div class="label" (click)="dashboard()">
+                <mat-icon class="icons">integration_instructions</mat-icon> Repo
+            </div>
+        </li>
+
+        <li class="user subMenu" *ngIf="isShowWorkSpaceSubMenu && authService.hasPermission(perms.TESTING)">
+            <div class="label">
+                <mat-icon class="icons">bug_report</mat-icon> Testing
+            </div>
+            <mat-icon class="expand-icon" (click)="isShowTestSubMenu = !isShowTestSubMenu">{{
+                isShowTestSubMenu ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </li>
+
+        <li class="user subMenu sub-subMenu" [ngClass]="{ 'active': selectedMenu === '/testcase'}"
+            *ngIf="isShowTestSubMenu && isShowWorkSpaceSubMenu && authService.hasPermission(perms.TEST_CASES)">
+            <div class="label" (click)="testcase()">
+                <mat-icon class="icons">checklist</mat-icon> Test Cases
+            </div>
+        </li>
+
+        <li class="user subMenu sub-subMenu" [ngClass]="{ 'active': selectedMenu === '/testCaseManagement'}"
+            *ngIf="isShowTestSubMenu && isShowWorkSpaceSubMenu && authService.hasPermission(perms.TEST_EXECUTION)">
+            <div class="label" (click)="testCaseManagement()">
+                <mat-icon class="icons">play_circle</mat-icon> Test Execution
+            </div>
+        </li>
+
+        <li class="user subMenu sub-subMenu" [ngClass]="{ 'active': selectedMenu === '/penetrationTesting'}"
+            *ngIf="isShowTestSubMenu && isShowWorkSpaceSubMenu && authService.hasPermission(perms.PENETRATION_TESTING)">
+            <div class="label" (click)="penetrationTesting()">
+                <mat-icon class="icons">play_circle</mat-icon> Penetration Testing
+            </div>
+        </li>
+    </ul>
+</div>
+
+<div *ngIf="!isShowSideNav">
+    <ul>
+        <li class="user" *ngIf="authService.hasPermission(perms.ASK_ME)" [ngClass]="{ 'active': selectedMenu === '/askMe' }">
+            <div class="label" (click)="askMe()">
+                <mat-icon class="icons"> chat_bubble_outline</mat-icon>
+            </div>
+        </li>
+
+        <li class="user" *ngIf="authService.hasPermission(perms.MY_WORKSPACE)" [ngClass]="{ 'active': selectedMenu === '/workSpace' }">
+            <div class="label" (click)="myWorkSpace()">
+                <mat-icon class="icons">home</mat-icon>
+            </div>
+            <mat-icon class="expand-icon" (click)="isShowWorkSpaceSubMenu = !isShowWorkSpaceSubMenu">{{
+                isShowWorkSpaceSubMenu ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </li>
+
+        <li class="user subMenu" *ngIf="isShowWorkSpaceSubMenu && authService.hasPermission(perms.PROJECTS)" [ngClass]="{ 'active': selectedMenu === '/projects' }">
+            <div class="label" (click)="projects()">
+                <mat-icon class="icons">folder_open</mat-icon>
+            </div>
+        </li>
+
+        <li class="user subMenu" *ngIf="isShowWorkSpaceSubMenu && authService.hasPermission(perms.PLANNING)">
+            <div class="label">
+                <mat-icon class="icons">task</mat-icon>
+            </div>
+            <mat-icon class="expand-icon" (click)="isShowReqSubMenu = !isShowReqSubMenu">{{
+                isShowReqSubMenu ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </li>
+
+        <li class="user subMenu sub-subMenu" [ngClass]="{ 'active': selectedMenu === '/businessReq' }"
+            *ngIf="isShowReqSubMenu && isShowWorkSpaceSubMenu && authService.hasPermission(perms.BUSINESS_REQ)">
+            <div class="label" (click)="businessReq()">
+                <mat-icon class="icons">list_alt</mat-icon>
+            </div>
+        </li>
+
+        <li class="user subMenu sub-subMenu" [ngClass]="{ 'active': selectedMenu === '/functionalReq' }"
+            *ngIf="isShowReqSubMenu && isShowWorkSpaceSubMenu && authService.hasPermission(perms.FUNCTIONAL_REQ)">
+            <div class="label" (click)="functionalReq()">
+                <mat-icon class="icons">assignment</mat-icon>
+            </div>
+        </li>
+
+        <li class="user subMenu sub-subMenu" [ngClass]="{ 'active': selectedMenu === '/userStory' }"
+            *ngIf="isShowReqSubMenu && isShowWorkSpaceSubMenu && authService.hasPermission(perms.USER_STORY)">
+            <div class="label" (click)="userStory()">
+                <mat-icon class="icons">sticky_note_2</mat-icon>
+            </div>
+        </li>
+
+        <li class="user subMenu" *ngIf="isShowWorkSpaceSubMenu && authService.hasPermission(perms.DESIGN)">
+            <div class="label">
+                <mat-icon class="icons">design_services</mat-icon>
+            </div>
+            <mat-icon class="expand-icon" (click)="isShowDesignSubMenu = !isShowDesignSubMenu">{{
+                isShowDesignSubMenu ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </li>
+
+        <li class="user subMenu sub-subMenu" [ngClass]="{ 'active': selectedMenu === '/designDocument' }"
+            *ngIf="isShowDesignSubMenu && isShowWorkSpaceSubMenu && authService.hasPermission(perms.DESIGN_DOCUMENT)">
+            <div class="label" (click)="designDocument()">
+                <mat-icon class="icons">description</mat-icon>
+            </div>
+        </li>
+
+        <li class="user subMenu" *ngIf="isShowWorkSpaceSubMenu && authService.hasPermission(perms.DEVELOPMENT)">
+            <div class="label">
+                <mat-icon class="icons">developer_mode</mat-icon>
+            </div>
+            <mat-icon class="expand-icon" (click)="isShowDevSubMenu = !isShowDevSubMenu">{{
+                isShowDevSubMenu ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </li>
+
+        <li class="user subMenu sub-subMenu" [ngClass]="{ 'active': selectedMenu === '/dashboard' }"
+            *ngIf="isShowDevSubMenu && isShowWorkSpaceSubMenu && authService.hasPermission(perms.REPO)">
+            <div class="label" (click)="dashboard()">
+                <mat-icon class="icons">integration_instructions</mat-icon>
+            </div>
+        </li>
+
+        <li class="user subMenu" *ngIf="isShowWorkSpaceSubMenu && authService.hasPermission(perms.TESTING)">
+            <div class="label">
+                <mat-icon class="icons">bug_report</mat-icon>
+            </div>
+            <mat-icon class="expand-icon" (click)="isShowTestSubMenu = !isShowTestSubMenu">{{
+                isShowTestSubMenu ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </li>
+
+        <li class="user subMenu sub-subMenu" [ngClass]="{ 'active': selectedMenu === '/testcase'}"
+            *ngIf="isShowTestSubMenu && isShowWorkSpaceSubMenu && authService.hasPermission(perms.TEST_CASES)">
+            <div class="label" (click)="testcase()">
+                <mat-icon class="icons">checklist</mat-icon>
+            </div>
+        </li>
+
+        <li class="user subMenu sub-subMenu" [ngClass]="{ 'active': selectedMenu === '/testCaseManagement'}"
+            *ngIf="isShowTestSubMenu && isShowWorkSpaceSubMenu && authService.hasPermission(perms.TEST_EXECUTION)">
+            <div class="label" (click)="testCaseManagement()">
+                <mat-icon class="icons">play_circle</mat-icon>
+            </div>
+        </li>
+    </ul>
+</div>

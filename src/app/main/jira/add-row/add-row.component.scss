@@ -1,0 +1,28 @@
+.dialog {
+    padding: 10px;
+}
+
+mat-form-field {
+    width: 98%;
+    margin: 0 1%;
+}
+
+.firstLine{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+}
+
+.row{
+    overflow-y: scroll;
+}
+
+.button {
+    background-color: rgb(31, 49, 71);
+    color: #f3f3f3;
+}
+
+.button:hover {
+    background-color: rgb(211, 211, 211);
+    color: #252525;
+}
+

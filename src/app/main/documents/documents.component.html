@@ -1,0 +1,179 @@
+<!-- <div class="documents-container">
+  <div class="top-bar">
+    <h6>Workspace</h6>
+    <button mat-icon-button (click)="addFileOrFolder()" matTooltip="Add Project">
+      <mat-icon>add_to_photos</mat-icon>
+    </button>
+  </div>
+
+  <mat-form-field class="search-bar" appearance="outline">
+    <mat-label>Search...</mat-label>
+    <input matInput type="text" [(ngModel)]="searchTerm" (input)="filterTree()">
+    <button *ngIf="searchTerm" matSuffix mat-icon-button aria-label="Clear" (click)="searchTerm=''; filterTree()">
+      <mat-icon>close</mat-icon>
+    </button>
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <div class="tree">
+  <mat-tree [dataSource]="dataSource" [treeControl]="treeControl" class="document-tree">
+    <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding>
+      <button mat-icon-button matTreeNodeToggle [attr.aria-label]="'toggle ' + node.name">
+        <mat-icon class="mat-icon-rtl-mirror">
+          {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+        </mat-icon>
+      </button>
+      <mat-icon [fontIcon]="node.iconName || 'folder'" class="tree-node-icon"></mat-icon>
+      <span class="node-name" [class.is-project]="node.isProject" [matTooltip]="node.name" (click)="selectNode(node)">
+        {{node.name}}
+      </span>
+
+      <span class="tree-node-spacer"></span>
+
+      <ng-container *ngIf="node.isProject || node.type === 'folder'">
+        <button mat-icon-button class="tree-action-button" matTooltip="New Folder" (click)="onNewFolder(node)">
+          <mat-icon>create_new_folder</mat-icon>
+        </button>
+        <button mat-icon-button class="tree-action-button" matTooltip="New File" (click)="onNewFile(node)">
+          <mat-icon>note_add</mat-icon>
+        </button>
+
+        <button mat-icon-button class="tree-action-button" matTooltip="Delete Folder" (click)="deleteItem(node)">
+          <mat-icon>delete_forever</mat-icon>
+        </button>
+      </ng-container>
+
+
+    </mat-tree-node>
+
+    <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
+      <button mat-icon-button disabled></button>
+      <mat-icon [fontIcon]="node.iconName || 'description'" class="tree-node-icon"></mat-icon>
+      <span class="node-name" [matTooltip]="node.name" (click)="selectNode(node)" (contextmenu)="onRightClick($event, node)">
+        {{node.name}}
+      </span>
+
+      <span class="tree-node-spacer"></span>
+
+      <button mat-icon-button class="tree-action-button delete-button" matTooltip="Delete File"
+        (click)="deleteItem(node)">
+        <mat-icon>delete_forever</mat-icon>
+      </button>
+    </mat-tree-node>
+  </mat-tree>
+
+</div>
+
+  <mat-menu #folderContextMenu="matMenu">
+    <button mat-menu-item (click)="onNewFolder(rightClickedNode)">
+      <mat-icon>create_new_folder</mat-icon>
+      <span>New Folder</span>
+    </button>
+    <button mat-menu-item (click)="onNewFile(rightClickedNode)">
+      <mat-icon>note_add</mat-icon>
+      <span>New File</span>
+    </button>
+    <button mat-menu-item (click)="deleteItem(rightClickedNode)">
+      <mat-icon>delete_forever</mat-icon>
+      <span>Delete</span>
+    </button>
+  </mat-menu>
+</div> -->
+
+
+
+
+
+
+
+
+
+<div class="documents-container">
+  <div class="top-bar">
+    <h6>Workspace</h6>
+    <button mat-icon-button (click)="addFileOrFolder()" matTooltip="Add or Import Project">
+      <mat-icon>library_add</mat-icon>
+    </button>
+  </div>
+
+  <mat-form-field *ngIf="allTreeData.length > 0" class="search-bar" appearance="outline">
+    <mat-label>Search workspace...</mat-label>
+    <input matInput type="text" [(ngModel)]="searchTerm" (input)="filterTree()">
+    <button *ngIf="searchTerm" matSuffix mat-icon-button aria-label="Clear" (click)="searchTerm=''; filterTree()">
+      <mat-icon>close</mat-icon>
+    </button>
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <div class="tree-container">
+    
+    <div *ngIf="allTreeData.length === 0" class="empty-workspace">
+      <mat-icon>folder_off</mat-icon>
+      <p>No projects in workspace</p>
+      <button mat-stroked-button color="primary" (click)="addFileOrFolder()">
+        + Add Project
+      </button>
+    </div>
+
+    <mat-tree *ngIf="allTreeData.length > 0" [dataSource]="dataSource" [treeControl]="treeControl" class="document-tree">
+      
+      <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding>
+        <button mat-icon-button matTreeNodeToggle [attr.aria-label]="'toggle ' + node.name">
+          <mat-icon class="mat-icon-rtl-mirror">
+            {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+          </mat-icon>
+        </button>
+        <mat-icon [fontIcon]="node.isProject ? 'folder_special' : (node.iconName || 'folder')" 
+                  class="tree-node-icon"
+                  [class.project-icon]="node.isProject">
+        </mat-icon>
+        <span class="node-name" [class.is-project]="node.isProject" [matTooltip]="node.name" (click)="selectNode(node)">
+          {{node.name}}
+        </span>
+
+        <span class="tree-node-spacer"></span>
+
+        <ng-container *ngIf="node.isProject || node.type === 'folder'">
+          <button mat-icon-button class="tree-action-button" matTooltip="New Folder" (click)="onNewFolder(node)">
+            <mat-icon>create_new_folder</mat-icon>
+          </button>
+          <button mat-icon-button class="tree-action-button" matTooltip="New File" (click)="onNewFile(node)">
+            <button mat-icon-button class="tree-action-button" matTooltip="New File" (click)="onNewFile(node)">
+              <mat-icon>note_add</mat-icon>
+            </button>
+          </button>
+          <button mat-icon-button class="tree-action-button" matTooltip="Delete" (click)="deleteItem(node)">
+            <mat-icon>delete_forever</mat-icon>
+          </button>
+        </ng-container>
+      </mat-tree-node>
+
+      <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
+        <button mat-icon-button disabled></button>
+        <mat-icon [fontIcon]="node.iconName || 'description'" class="tree-node-icon"></mat-icon>
+        <span class="node-name" [matTooltip]="node.name" (click)="selectNode(node)" (contextmenu)="onRightClick($event, node)">
+          {{node.name}}
+        </span>
+        <span class="tree-node-spacer"></span>
+        <button mat-icon-button class="tree-action-button delete-button" matTooltip="Delete File" (click)="deleteItem(node)">
+          <mat-icon>delete_forever</mat-icon>
+        </button>
+      </mat-tree-node>
+    </mat-tree>
+  </div>
+
+  <mat-menu #folderContextMenu="matMenu">
+    <button mat-menu-item (click)="onNewFolder(rightClickedNode)">
+      <mat-icon>create_new_folder</mat-icon>
+      <span>New Folder</span>
+    </button>
+    <button mat-menu-item (click)="onNewFile(rightClickedNode)">
+      <mat-icon>note_add</mat-icon>
+      <span>New File</span>
+    </button>
+    <button mat-menu-item (click)="deleteItem(rightClickedNode)">
+      <mat-icon>delete_forever</mat-icon>
+      <span>Delete</span>
+    </button>
+  </mat-menu>
+</div>

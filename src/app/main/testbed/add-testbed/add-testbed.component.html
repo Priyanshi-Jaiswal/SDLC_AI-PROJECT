@@ -1,0 +1,56 @@
+<div class="dialog">
+    <div class="row">
+        <h2 mat-dialog-title style="color: seagreen;" class="pl-2">Add Testbed</h2>
+    </div>
+    <form [formGroup]="testbedForm" (ngSubmit)="onSubmit()">
+        <div class="firstLine">
+            <mat-form-field appearance="outline">
+                <mat-label>Name</mat-label>
+                <input matInput formControlName="name" type="text">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Description</mat-label>
+                <input matInput formControlName="description" type="text">
+            </mat-form-field>
+        </div>
+        <div class="firstLine">
+            <mat-form-field appearance="fill" class="devicetype">
+                <mat-label class="selected-option" id="project">Device Type</mat-label>
+                <mat-select formControlName="devicetype" style="font-size: small; padding-left: 0.7rem;">
+                    <mat-option *ngFor="let value of devices" [value]="value" style="font-size: small;">
+                        {{ value }}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Hostname</mat-label>
+                <input matInput formControlName="hostname" type="text">
+            </mat-form-field>
+        </div>
+        <div class="firstLine">
+            <mat-form-field appearance="outline">
+                <mat-label>Port</mat-label>
+                <input matInput formControlName="port" type="text">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Username</mat-label>
+                <input matInput formControlName="username" type="text">
+            </mat-form-field>
+        </div>
+        <div class="firstLine">
+            <mat-form-field appearance="outline">
+                <mat-label>Password</mat-label>
+                <input matInput formControlName="password" type="text">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Health Check Script</mat-label>
+                <input matInput formControlName="healthCheckScript" type="text">
+            </mat-form-field>
+        </div>
+        <div align="end">
+            <button class="button" mat-button color="warn" type="button" (click)="onClose()">Cancel</button>
+            <button class="button" mat-raised-button color="primary" type="submit"
+                [disabled]="testbedForm.invalid">Save</button>
+        </div>
+    </form>
+</div>

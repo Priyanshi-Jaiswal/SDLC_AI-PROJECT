@@ -1,0 +1,31 @@
+<div class="dialog">
+    <div class="row">
+        <h2 mat-dialog-title class="dialog-title">
+            {{ isEditMode ? 'Edit Epic' : 'New Epic' }}
+        </h2>
+    </div>
+    <form [formGroup]="userStoryForm" (ngSubmit)="onSubmit()">
+        <div class="firstLine">
+            <mat-form-field appearance="fill" class="project">
+                <mat-label class="selected-option" id="project">Project</mat-label>
+                <mat-select (selectionChange)="onProjectChange($event)" style="font-size: small; padding-left: 0.7rem;"
+                    formControlName="project">
+                    <mat-option *ngFor="let value of projects" [value]="value" style="font-size: small;">{{value.title
+                        }}</mat-option>
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="userstory">
+                <mat-label>Epic</mat-label>
+                <textarea matInput formControlName="userstory" cdkTextareaAutosize
+                    #autosize="cdkTextareaAutosize"></textarea>
+            </mat-form-field>
+        </div>
+        <div align="end">
+            <button class="button" mat-button color="warn" type="button" (click)="onClose()">Cancel</button>
+            <button class="button" mat-raised-button color="primary" type="submit"
+                [disabled]="userStoryForm.invalid">
+                {{ isEditMode ? 'Update' : 'Save' }}
+            </button>
+        </div>
+    </form>
+</div>

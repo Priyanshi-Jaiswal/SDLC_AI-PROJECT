@@ -1,0 +1,37 @@
+<div class="dialog">
+    <div class="row">
+        <h2 mat-dialog-title style="color: seagreen;" class="pl-2">Add Row</h2>
+    </div>
+    <form [formGroup]="netForm" (ngSubmit)="onSubmit()">
+        <div class="firstLine">
+            <mat-form-field appearance="outline">
+                <mat-label>JiraUrl</mat-label>
+                <input matInput formControlName="jira_url" type="text" id="jiraurl">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Project</mat-label>
+                <input matInput formControlName="project_id" type="text" id="project">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>DefaultUser</mat-label>
+                <input matInput formControlName="assigned_user" type="text" id="deaultuser">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>User</mat-label>
+                <input matInput formControlName="login_user" type="text" id="user">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Password</mat-label>
+                <input matInput formControlName="password" type="text" id="password">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>APIToken</mat-label>
+                <input matInput formControlName="api_token" type="text" id="apitoken">
+            </mat-form-field>
+        </div>
+        <div align="end">
+            <button class="button" mat-button color="warn" type="button" (click)="onClose()">Cancel</button>
+            <button class="button" mat-raised-button color="primary" type="submit" [disabled]="netForm.invalid">Save</button>
+        </div>
+    </form>
+</div>

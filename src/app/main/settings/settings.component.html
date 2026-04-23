@@ -1,0 +1,21 @@
+<div class="settings-page-container">
+    <div class="header">
+        <mat-tab-group class="header-tabs" (selectedIndexChange)="onTabChange($event)">
+            <mat-tab label="Test Devices"></mat-tab>
+            <mat-tab label="RAG Documents"></mat-tab>
+            <mat-tab label="Jira"></mat-tab>
+        </mat-tab-group>
+    </div>
+
+    <div class="content-area">
+        <div class="tab-content" *ngIf="selectedTabIndex === 0">
+            <app-testbed></app-testbed>
+        </div>
+        <div class="tab-content" *ngIf="selectedTabIndex === 1">
+            <app-file-upload></app-file-upload>
+        </div>
+        <div class="tab-content" *ngIf="selectedTabIndex === 2">
+            <app-jira></app-jira>
+        </div>
+    </div>
+</div>

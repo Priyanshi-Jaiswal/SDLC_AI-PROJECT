@@ -1,0 +1,120 @@
+.dialog {
+    padding: 10px;
+}
+
+.dialog-title {
+    display: flex;
+    align-items: center;
+    color: #1f3147;
+    font-size: 1.5rem;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+mat-dialog-content {
+    padding: 0 10px 10px 10px;
+    max-height: 50vh; 
+    overflow-y: auto;               
+    overflow-x: hidden;  
+}
+
+.firstLine{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 1rem
+}
+
+// .project {
+//     width: 50%;
+//     min-width: 250px;
+//     margin-right: 5px;
+// }
+
+// .epic {
+//     width: 50%;
+//     min-width: 250px; 
+//     margin-left: 5px;
+// }
+
+.form-field-full {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.button {
+    background-color: rgb(31, 49, 71);
+    color: #f3f3f3;
+    margin-right: 5px;
+    border-radius: 5px;
+}
+
+.button:hover {
+    background-color: rgb(211, 211, 211);
+    color: #252525;
+}
+
+.acceptance-criteria-section {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px dashed #ccc; 
+}
+
+.ac-heading {
+    color: #1f3147;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.scenario-group {
+    display: flex;
+    align-items: flex-start; 
+    gap: 10px; 
+    margin-bottom: 15px;
+    width: 100%; 
+}
+
+.scenario-input {
+    flex-grow: 1;
+    margin-bottom: 0 !important; 
+}
+
+.scenario-actions {
+    display: flex;
+    flex-direction: column; 
+    gap: 5px; 
+}
+
+/* Material overrides */
+::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    border: 1px solid rgb(31, 49, 71);
+    padding: 0 2vh!important;
+}
+
+::ng-deep .cdk-overlay-pane.mat-mdc-dialog-panel {
+    max-width: 50vw !important;
+    width: 50vw !important;
+    max-height: 90vh !important;
+    height: auto !important;
+
+    border-radius: 0 !important;
+}
+
+::ng-deep .mat-mdc-dialog-inner-container {
+    max-height: 100% !important;
+    height: auto !important; 
+    overflow: hidden; 
+}
+
+::ng-deep .mat-mdc-dialog-surface {
+    border-radius: 8px;
+}
+
+::ng-deep .mdc-line-ripple {
+    display: none !important;
+}
+
+mat-select {
+    padding-left: 0 !important;
+}

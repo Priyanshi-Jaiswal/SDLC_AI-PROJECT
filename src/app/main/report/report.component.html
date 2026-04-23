@@ -1,0 +1,43 @@
+<div class="report">
+    <div class="panel">
+        <div class="filter">
+            <div class="project">
+                <mat-form-field appearance="fill">
+                    <mat-label class="selected-option" id="project">Project</mat-label>
+                    <mat-select (selectionChange)="onProjectChange($event)" [(ngModel)]="selectedProject"
+                        style="font-size: small; padding-left: 0.7rem;">
+                        <mat-option *ngFor="let value of projects" [value]="value._id" style="font-size: small;">{{
+                            value.title }}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div class="project">
+                <mat-form-field appearance="fill">
+                    <mat-label class="selected-option" id="project">Execution status</mat-label>
+                    <mat-select (selectionChange)="onStatusChange($event)" [(ngModel)]="selectedStatus"
+                        style="font-size: small; padding-left: 0.7rem;">
+                        <mat-option *ngFor="let value of status" [value]="value" style="font-size: small;">{{ value
+                            }}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            <div class="datetime">
+                <mat-form-field>
+                    <mat-label>MM/DD/YYYY – MM/DD/YYYY</mat-label>
+                    <mat-date-range-input [rangePicker]="picker">
+                        <input matStartDate placeholder="Start date" [(ngModel)]="startDate">
+                        <input matEndDate placeholder="End date" [(ngModel)]="endDate">
+                    </mat-date-range-input>
+                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-date-range-picker #picker></mat-date-range-picker>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="generate">
+            <button mat-raised-button class="button" (click)="generate()">Generate</button>
+        </div>
+    </div>
+    <ag-grid-angular class="ag-theme-quartz table" [rowData]="reportData" [columnDefs]="colDefs" [pagination]="true"
+        [paginationPageSizeSelector]="paginationPageSizeSelector" (rowSelected)="onRowSelected($event)">
+    </ag-grid-angular>
+</div>

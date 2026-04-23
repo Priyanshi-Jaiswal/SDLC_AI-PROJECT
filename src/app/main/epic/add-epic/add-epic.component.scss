@@ -1,0 +1,74 @@
+.dialog {
+    padding: 10px;
+}
+
+.dialog-title {
+    display: flex;
+    align-items: center;
+    color: #1f3147;
+    font-size: 1.5rem;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 15px;
+}
+
+.firstLine{
+    display: flex;
+}
+
+
+.project {
+    width: 25%;
+    margin-right: 10px;
+}
+
+.userstory {
+    width: 100%;
+}
+
+.row{
+    overflow-y: scroll;
+}
+
+.button {
+    background-color: rgb(31, 49, 71);
+    color: #f3f3f3;
+    margin-right: 5px;
+}
+
+.button:hover {
+    background-color: rgb(211, 211, 211);
+    color: #252525;
+}
+
+::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    // border-radius: 8px !important;
+    border: 1px solid rgb(31, 49, 71);
+    padding: 0 2vh!important;
+}
+
+::ng-deep .cdk-overlay-pane.mat-mdc-dialog-panel {
+    // Set a smaller maximum width for the overall dialog window
+    max-width: 50vw !important;
+    width: 50vw !important;
+    max-height: 90vh !important;
+    height: auto !important;
+
+    border-radius: 0 !important;
+}
+
+::ng-deep .mat-mdc-dialog-inner-container {
+    // We can remove the overly large width here
+    // Set a larger height to accommodate the long form
+    max-height: 100% !important;
+    height: auto !important; 
+    overflow: hidden; 
+}
+
+::ng-deep .mdc-line-ripple {
+    display: none !important;
+}
+
+mat-select {
+    padding-left: 0 !important;
+}

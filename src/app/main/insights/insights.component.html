@@ -1,0 +1,132 @@
+<div class="insights-container">
+    <button mat-icon-button (click)="toggleSidenav()">
+       <mat-icon>menu</mat-icon>
+    </button>
+    <mat-sidenav-container class="sidenav-container" [ngClass]="{'sidenav-hidden': isSidenavHidden}">
+        <mat-accordion class="devices-container">
+            <mat-expansion-panel [expanded]="true">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        Devices
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <mat-nav-list class="device-list">
+                    <mat-list-item *ngFor="let device of devices" (click)="selectDevice(device)"
+                        [class.active]="isActive(device)">
+                        {{ device.name }}
+                    </mat-list-item>
+                </mat-nav-list>
+            </mat-expansion-panel>
+        </mat-accordion>
+
+        <mat-panel-title class="file-title"> Log Files </mat-panel-title>
+
+        <mat-form-field class="file-search-bar" appearance="outline">
+            <mat-label>Search files</mat-label>
+            <input matInput (input)="filterFiles($event)">
+            <mat-icon matSuffix>search</mat-icon>
+          </mat-form-field>
+
+        <div class="files-section">
+            <!-- <mat-nav-list class="file-list" *ngIf="!selectedDevice">
+                <ng-container *ngFor="let device of filteredDevices">
+                  <mat-list-item *ngFor="let file of device.files">
+                    <mat-checkbox
+                      [checked]="isSelectedFile(device.name + '/' + file)"
+                      (change)="toggleFileSelection(file, $event.checked, device.name)">
+                      {{ file }}
+                    </mat-checkbox>
+                  </mat-list-item>
+                </ng-container>
+            </mat-nav-list> -->
+
+            <mat-nav-list class="file-list" *ngIf="selectedDevice">
+                <mat-list-item *ngFor="let file of filteredSelectedDeviceFiles">
+                  <mat-checkbox
+                    [checked]="isSelectedFile(selectedDevice.name + '/' + file)"
+                    (change)="toggleFileSelection(file, $event.checked, selectedDevice.name)"
+                  >
+                    {{ file }}
+                  </mat-checkbox>
+                </mat-list-item>
+            </mat-nav-list>
+        </div>
+    </mat-sidenav-container>
+
+    <div class="right-panel">
+        <div class="logs-section">
+            <!-- <p>Selected Logs</p> -->
+            <mat-tab-group [selectedIndex]="selectedTabIndex" class="log-tabs">
+                <mat-tab class="tabs" *ngFor="let fileLog of displayedLogs; let i = index" [label]="fileLog.name">
+                    <ng-template mat-tab-label>
+                        {{ fileLog.name }}
+                        <button mat-icon-button class="close-tab-button" (click)="closeTab(fileLog.name, i)">
+                            <mat-icon>close</mat-icon>
+                        </button>
+                    </ng-template>
+                    <div class="log-area">{{ fileLog.logs }}</div>
+                </mat-tab>
+            </mat-tab-group>
+          
+            <!-- <div class="log-actions">
+                <button mat-button color="primary" (click)="analyze()">Analyze</button>
+                <button mat-button color="accent" (click)="rca()">RCA</button>
+            </div> -->
+          
+            <div class="askMe">
+                <div class="project">
+                    <mat-form-field appearance="fill">
+                        <mat-label class="selected-option" id="project">Project</mat-label>
+                        <mat-select (selectionChange)="onProjectChange($event)" [(ngModel)]="selectedProject"
+                            style="font-size: small; padding-left: 0.7rem;">
+                            <mat-option *ngFor="let project of projects" [value]="project._id" style="font-size: small;">{{ project.title }}</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <!-- <p>Project</p> -->
+                </div>
+                <div class="searchBar">
+                    <mat-form-field appearance="fill" class="inputFeild">
+                        <div class="inp">
+                            <mat-icon class="profile">account_circle</mat-icon>
+                                <input class="input" matInput placeholder="Enter a prompt here..." [(ngModel)]="promptQuery" (keydown.enter)="submit()">
+                                <button mat-icon-button color="primary" (click)="submit()">
+                                <mat-icon>send</mat-icon>
+                                </button>
+                            </div>
+                        <!-- </div> -->
+                    </mat-form-field>
+                    <!-- <p>Search Bar</p> -->
+                </div>
+                
+        </div>
+        </div>
+
+        <div class="answer-section">
+            <div class="chat">
+                <div *ngFor="let message of chatHistory.slice().reverse(); let i = index;" class="chatItem">
+                    <div *ngIf="message.type === 'question'" class="questionBox">
+                        <div class="cognizant">
+                            <div class="icon">
+                                <mat-icon>account_circle</mat-icon>
+                            </div>
+                            <div class="question">
+                                {{ message.text }}
+                            </div>
+                        </div>
+                    </div>
+                    <div *ngIf= "chatHistory.slice().reverse()[i - 1]?.type === 'loading'" class="loading-indicator">
+                        <app-loader></app-loader>
+                    </div>
+                    <div *ngIf="chatHistory.slice().reverse()[i - 1]?.type === 'answer'" class="answerBox">
+                        <div class="cognizant">
+                            <img class="img" src="assets/response_icon.png" alt="">
+                            <div class="answer">
+                                <pre><span>{{ chatHistory.slice().reverse()[i - 1].text }}</span></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+<div class="page-container">
+    <div class="header-section">
+        <div class="title-group">
+            <h6>BUSINESS REQUIREMENT</h6>
+        </div>
+
+        <div>
+            <div class="buttons">
+                <div class="icon-group left-group">
+                    <button mat-icon-button class="button" (click)="onDesignDocument()" matTooltip="Design Document">
+                        <mat-icon>article</mat-icon>
+                    </button>
+                    <button mat-icon-button class="button" (click)="onGenerate()" matTooltip="Generate FRS">
+                        <mat-icon>restore_page</mat-icon>
+                    </button>
+                </div>
+
+                <div class="icon-group middle-group">
+                    <button mat-icon-button class="button" (click)="onCreate()" matTooltip="Create">
+                        <mat-icon>add_box</mat-icon>
+                    </button>
+                    <button mat-icon-button class="button" (click)="onEdit()" matTooltip="Edit">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button class="button" (click)="onDelete()" matTooltip="Delete">
+                        <mat-icon>delete_forever</mat-icon>
+                    </button>
+                </div>
+
+                <div class="icon-group right-group">
+                    <button mat-icon-button class="button" (click)="downloadDeepPDF()"
+                        matTooltip="Export to PDF">
+                        <mat-icon>picture_as_pdf</mat-icon>
+                    </button>
+                    <button mat-icon-button class="button" (click)="exportDeepExcel()"
+                        matTooltip="Export to Excel">
+                        <mat-icon>grid_on</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ag-grid-angular class="ag-theme-quartz table" [rowData]="rowData" [columnDefs]="colDefs" [pagination]="true"
+        [rowSelection]="rowSelection" [paginationPageSizeSelector]="paginationPageSizeSelector"
+        (rowSelected)="onRowSelected($event)" (cellClicked)="onCellClicked($event)" (gridReady)="onGridReady($event)">
+    </ag-grid-angular>
+</div>

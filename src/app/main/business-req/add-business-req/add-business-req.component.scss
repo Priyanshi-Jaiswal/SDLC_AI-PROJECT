@@ -1,0 +1,109 @@
+.dialog {
+    padding: 10px;
+}
+
+.dialog-title {
+    display: flex;
+    align-items: center;
+    color: #1f3147;
+    font-size: 1.5rem;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 15px;
+}
+
+mat-dialog-content {
+    padding: 0 10px 10px 10px;
+    max-height: 50vh; 
+    overflow-y: auto;               
+    overflow-x: hidden;  
+}
+
+// .firstLine{
+//     display: flex;
+// }
+
+.firstLine{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 1rem
+}
+
+
+// .project {
+//     width: 50%;
+//     margin-right: 10px;
+// }
+
+// .req {
+//     width: 50%;
+// }
+
+.row{
+    overflow-y: scroll;
+}
+
+.form-field-full {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.file-input-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem; /* Adds spacing between the button and file name */
+    padding: 10px 0; /* Give it some vertical space */
+}
+
+.file-name {
+    font-size: 0.9em;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.7);
+}
+
+.userstory-segment {
+    margin-bottom: 1rem;
+}
+
+.button {
+    background-color: rgb(31, 49, 71);
+    color: #f3f3f3;
+    margin-right: 5px;
+    border-radius: 5px;
+}
+
+.button:hover {
+    background-color: rgb(211, 211, 211);
+    color: #252525;
+}
+
+::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    border: 1px solid rgb(31, 49, 71);
+    padding: 0 2vh !important;
+}
+
+::ng-deep .cdk-overlay-pane.mat-mdc-dialog-panel {
+    max-width: 50vw !important;
+    width: 50vw !important;
+    max-height: 90vh !important;
+    height: auto !important;
+    border-radius: 0 !important;
+}
+
+::ng-deep .mat-mdc-dialog-inner-container {
+    max-height: 100% !important;
+    height: auto !important; 
+    overflow: hidden; 
+}
+
+::ng-deep .mat-mdc-dialog-surface {
+    border-radius: 8px;
+}
+
+::ng-deep .mdc-line-ripple {
+    display: none !important;
+}
+
+mat-select {
+    padding-left: 0 !important;
+}

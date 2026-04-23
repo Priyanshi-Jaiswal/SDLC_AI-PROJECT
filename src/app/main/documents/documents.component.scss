@@ -1,0 +1,307 @@
+.documents-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(244, 244, 247, 0.938);
+  color: #cccccc;
+  font-size: 1.2em;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  // overflow: hidden !important;
+}
+
+.top-bar {
+  flex-shrink: 0;
+  padding: 10px;
+  border-bottom: 1px solid #3c3c3c;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h6 {
+    color: black;
+    // margin-left: 2rem;
+    // margin-right: 9vw;
+    margin-top: 5px;
+    align-items: center;
+  }
+
+  button {
+    // margin-top: 10px;
+    margin-right: 20px;
+  }
+}
+
+.search-bar {
+  flex-shrink: 0;
+  padding: 8px;
+}
+
+.document-tree {
+  // flex: 1;
+  // flex-grow: 1;
+  min-height: 0;
+  height: 100%;
+  // overflow: auto;
+  // overflow-x: auto !important;
+  // overflow-y: auto !important;
+  padding: 8px 0;
+  background-color: rgba(244, 244, 247, 0.938);
+  font-size: 1.2em;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  display: block;
+
+  &::-webkit-scrollbar {
+    width: 1px;
+    height: 1px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent; /* Keep track invisible */
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(100, 100, 100, 0.2); /* Subtle gray thumb */
+    border-radius: 10px;
+    border: 3px solid transparent; /* Creates padding around the thumb */
+    background-clip: content-box; /* Makes the thumb look thinner */
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 100, 100, 0.5); /* Darken on hover for feedback */
+    background-clip: content-box;
+  }
+}
+
+.mat-tree-node {
+  min-height: 36px;
+  padding: 0 8px;
+  align-items: center;
+  border-radius: 4px;
+  margin: 2px 4px;
+  font-size: 1.2em;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  white-space: nowrap; 
+  display: flex;
+
+  &:hover {
+    background: rgba(97, 175, 239, 0.1);
+  }
+
+  &.cdk-focused {
+    background: rgba(97, 175, 239, 0.2);
+  }
+
+  ::ng-deep .mat-tree {
+    height: 100%;
+    overflow: auto;
+  }
+
+  .mat-icon-button {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    margin-right: 4px;
+    color: #cccccc;
+  }
+
+  .mat-icon-rtl-mirror {
+    color: #cccccc;
+  }
+
+  .tree-node-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+
+    &[fontIcon="code"] {
+      color: #8BE9FD;
+    }
+
+    // Teal for 'src'
+    &[fontIcon="apps"] {
+      color: #FFD700;
+    }
+
+    // Yellow for 'app'
+    &[fontIcon="settings_ethernet"] {
+      color: #FF69B4;
+    }
+
+    // Pink for 'core'
+    &[fontIcon="alt_route"] {
+      color: #50FA7B;
+    }
+
+    // Green for 'routes'
+    &[fontIcon="local_activity"] {
+      color: #F1FA8C;
+    }
+
+    // Light Yellow for 'activities'
+    &[fontIcon="lock"] {
+      color: #BD93F9;
+    }
+
+    // Purple for 'auth'
+    &[fontIcon="event"] {
+      color: #FFB86C;
+    }
+
+    // Orange for 'bookings'
+    &[fontIcon="home"] {
+      color: #BF93F9;
+    }
+
+    // Another purple/pink for 'home'
+    &[fontIcon="layers"] {
+      color: #8BE9FD;
+    }
+
+    // Teal for 'shared'
+    &[fontIcon="dns"] {
+      color: #50FA7B;
+    }
+
+    // Green for 'domain'
+    &[fontIcon="cloud_queue"] {
+      color: #FF79C6;
+    }
+
+    // Pink for 'services'
+    &[fontIcon="palette"] {
+      color: #F8F8F2;
+    }
+
+    // White/light gray for 'ui'
+    &[fontIcon="folder_special"] {
+      color: #61afef;
+    }
+
+    // Blue for top-level projects
+    &[fontIcon="add_box"],
+    &[fontIcon="link"],
+    &[fontIcon="admin_panel_settings"],
+    &[fontIcon="login"],
+    &[fontIcon="person"],
+    &[fontIcon="person_add"],
+    &[fontIcon="add_shopping_cart"] {
+      color: #98c379;
+    }
+
+    // File type icons
+    &[fontIcon="javascript"] {
+      color: #F0DB4F;
+    }
+
+    // Yellow for JS/TS
+    &[fontIcon="html"] {
+      color: #E34F26;
+    }
+
+    // Red for HTML
+    &[fontIcon="style"] {
+      color: #264DE4;
+    }
+
+    // Blue for CSS
+    &[fontIcon="data_object"] {
+      color: #FF79C6;
+    }
+
+    // Pink for JSON
+    &[fontIcon="receipt_long"],
+    &[fontIcon="article"] {
+      color: #ADD8E6;
+    }
+
+    // Light blue for text/yaml
+    &[fontIcon="image"] {
+      color: #BDB76B;
+    }
+
+    // Dark khaki for images
+    &[fontIcon="description"] {
+      color: #cccccc;
+    }
+
+    // Default file icon
+  }
+
+  .node-name {
+    flex-grow: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    font-size: 0.65em;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    padding-right: 8px;
+    display: inline-block;
+  }
+
+  .tree-node-spacer {
+    flex: 1 1 auto;
+  }
+
+  .tree-action-button {
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+    margin-left: 4px;
+    color: #081f6b;
+
+    &:hover {
+      color: #3f51b5;
+    }
+  }
+
+  &:hover .tree-action-button {
+    opacity: 1;
+  }
+
+  .node-name {
+    flex-grow: 1;
+  }
+}
+
+.material-icons {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+
+
+
+
+.empty-workspace {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 250px; // Center it in the sidebar
+  color: #888;
+  text-align: center;
+  padding: 20px;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 10px;
+    opacity: 0.5;
+  }
+
+  p {
+    font-size: 0.9em;
+    margin-bottom: 15px;
+  }
+
+  button {
+    font-size: 0.8em;
+  }
+}
+
+.project-icon {
+  color: #61afef; // Standard IDE blue for projects
+}

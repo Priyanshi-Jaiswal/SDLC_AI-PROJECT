@@ -1,0 +1,43 @@
+<!-- <mat-sidenav-container class="main-sidenav-container">
+  <mat-sidenav mode="side" opened class="document-sidenav">
+    <app-documents></app-documents>
+  </mat-sidenav>
+  <mat-sidenav-content class="main-content-area">
+    <div class="editor-and-chat-container">
+      <app-content-editor class="content-editor-pane"></app-content-editor>
+      <app-chat-interface class="chat-interface-pane"></app-chat-interface>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container> -->
+
+
+
+<div class="main-app-shell">
+  <as-split direction="horizontal" unit="percent" [gutterSize]="5">
+    
+    <as-split-area [size]="20" [minSize]="10">
+      <div class="component-container">
+        <app-documents></app-documents>
+      </div>
+    </as-split-area>
+
+    <as-split-area [size]="50" [minSize]="30">
+      <div class="component-container">
+        <app-content-editor></app-content-editor>
+      </div>
+    </as-split-area>
+
+    <as-split-area [size]="30" [minSize]="20">
+      <div class="component-container">
+        <app-chat-interface></app-chat-interface>
+      </div>
+    </as-split-area>
+    
+  </as-split>
+</div>
+
+
+
+<!-- <div  class="main-sidenav-container">
+  <img class="image" src="assets/under_maintenance.png" alt="">
+</div> -->
