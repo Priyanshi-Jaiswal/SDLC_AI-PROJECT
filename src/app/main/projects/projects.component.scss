@@ -44,21 +44,17 @@ h3 {
 }
 
 .icon-group {
-    display: flex; // Make each group a flex container
-    align-items: center; // Vertically align buttons within the group
-    padding: 0 2.5px; // Add some horizontal padding inside each group, adjust as needed
+    display: flex; 
+    align-items: center; 
+    padding: 0 2.5px; 
 }
 
 .left-group {
-    border-right: 1px solid #ccc; // Border after the "Load" icon group
-    // padding-right: 10px; // Add more padding to separate from the border
-    // margin-right: 10px; // Margin after the border
+    border-right: 1px solid #ccc; 
 }
 
 .middle-group {
-    border-right: 1px solid #ccc; // Border after the "Create", "Edit" icon group
-    // padding-right: 10px; // Add more padding to separate from the border
-    // margin-right: 10px; // Margin after the border
+    border-right: 1px solid #ccc; 
 }
 
 .button {

@@ -519,57 +519,6 @@ export class FunctionalReqComponent {
         }
     }
 
-    /*
-        async exportToExcel() {
-            if (!this.selectedRow || this.selectedRow.length === 0) {
-                alert('Please select rows to export');
-                return;
-            }
-    
-            this.gridApi.showLoadingOverlay();
-    
-            try {
-                const payload = {
-                    fr_list: this.selectedRow.map((row: any) => ({
-                        _id: row['Req ID']
-                    }))
-                };
-    
-                console.log("Excel Payload:", payload);
-    
-                const res: any = await lastValueFrom(this.appService.getMultipleTestCasesByFR(payload));
-                const exportData = res.response || [];
-    
-                if (exportData.length === 0) {
-                    alert("No data found for the selected requirements.");
-                    return;
-                }
-    
-                // Map API response to Excel-friendly headers
-                const excelRows = exportData.map((item: any) => ({
-                    'Project': item.project,
-                    'User Story ID': item.userstory,
-                    'User Story Title': item.userstory_title,
-                    'Test Case JIRA': item.tc_jira_key,
-                    'Test Case Description': item.testcases,
-                    'Test Script Description': item.testscripts,
-                    'Test Script JIRA': item.ts_jira_key
-                }));
-    
-                const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(excelRows);
-                const wb: XLSX.WorkBook = XLSX.utils.book_new();
-                XLSX.utils.book_append_sheet(wb, ws, 'Detailed Requirements');
-    
-                XLSX.writeFile(wb, 'FR_Test_Traceability.xlsx');
-            } catch (error) {
-                console.error("Excel Export failed", error);
-                alert("Failed to export Excel.");
-            } finally {
-                this.gridApi.hideOverlay();
-            }
-        }
-            */
-
     async exportToExcel() {
         if (!this.selectedRow || this.selectedRow.length === 0) {
             alert('Please select rows to export');

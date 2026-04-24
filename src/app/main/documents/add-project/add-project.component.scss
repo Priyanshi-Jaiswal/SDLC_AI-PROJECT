@@ -1,291 +1,98 @@
-// .dialog {
-//     padding: 10px;
-//     // width: 80vw;
-// }
-
-// mat-form-field {
-//     width: 98%;
-//     margin: 0 1%;
-// }
-
-// .firstLine{
-//     display: grid;
-//     grid-template-columns: repeat(2,1fr);
-// }
-
-// .row{
-//     overflow-y: scroll;
-// }
-
-// .button {
-//     background-color: rgb(31, 49, 71);
-//     color: #f3f3f3;
-// }
-
-// .button:hover {
-//     background-color: rgb(211, 211, 211);
-//     color: #252525;
-// }
-
-// ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
-//     border-radius: 8px !important;
-//     border: 1px solid rgb(31, 49, 71);
-//     padding: 0 2vh!important;
-// }
-
-// ::ng-deep .mdc-line-ripple {
-//     display: none !important;
-// }
-
-// mat-select {
-//     padding-left: 0 !important;
-// }
-
-
-
-
-
-
-
-/*
-.dialog-container {
-    padding: 16px;
-    min-width: 500px;
-    background-color: #ffffff;
-    color: #333;
-
-    overflow: hidden; // Prevents weird scrolling issues in the dialog
-  display: block;
-  min-width: 500px;
-  }
-  
-  h2[mat-dialog-title] {
-    margin: 0 0 16px 0;
-    font-family: 'Roboto', sans-serif;
-    font-weight: 500;
-    color: seagreen;
-  }
-  
-  .tab-content {
-    padding: 24px 8px; // Adds breathing room inside the tabs
-    min-height: 250px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    display: block !important;
-    visibility: visible !important;
-    padding: 20px;
-  }
-  
-  
-  .grid-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px; // Space between input fields
-  }
-  
-  .full-width {
-    width: 100%;
-  }
-  
-  .tab-instruction {
-    font-size: 0.9em;
-    color: #666;
-    margin-bottom: 10px;
-  }
-  
-  .no-data {
-    text-align: center;
-    padding: 20px;
-    color: #999;
-    font-style: italic;
-  }
-  
-  // Ensure the action buttons are separated from the content
-  mat-dialog-actions {
-    padding-top: 16px;
-    border-top: 1px solid #eee;
-  }
-
-  ::ng-deep .mat-mdc-tab-labels {
-    z-index: 100 !important;
-    position: relative;
-}
-
-::ng-deep .mat-mdc-tab {
-    min-width: 160px !important;
-    opacity: 1 !important;
-}
- */
-
-
-
-
-
-
  .dialog-wrapper {
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  background-color: white;
-  min-height: 450px; // Forces the dialog to be tall enough
-}
+   padding: 10px;
+   display: flex;
+   flex-direction: column;
+   background-color: white;
+   min-height: 450px; // Forces the dialog to be tall enough
+ }
 
-/* Ensure the tab group takes up the space */
-mat-tab-group {
-  flex-grow: 1;
-}
+ /* Ensure the tab group takes up the space */
+ mat-tab-group {
+   flex-grow: 1;
+ }
 
-/* The container for the content inside each tab */
-.tab-pane {
-  padding: 24px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  min-height: 300px; 
-}
+ /* The container for the content inside each tab */
+ .tab-pane {
+   padding: 24px 10px;
+   display: flex;
+   flex-direction: column;
+   gap: 15px;
+   min-height: 300px;
+ }
 
-.full-width {
-  width: 100%;
-}
+ .full-width {
+   width: 100%;
+ }
 
-.instruction {
-  font-size: 14px;
-  color: #666;
-  border-left: 3px solid #1a73e8;
-  padding-left: 10px;
-  margin-bottom: 10px;
-}
+ .instruction {
+   font-size: 14px;
+   color: #666;
+   border-left: 3px solid #1a73e8;
+   padding-left: 10px;
+   margin-bottom: 10px;
+ }
 
-/* Align buttons to the bottom right */
-.actions {
-  margin-top: auto; // Pushes buttons to the bottom of the tab-pane
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  padding-top: 20px;
-}
+ /* Align buttons to the bottom right */
+ .actions {
+   margin-top: auto; // Pushes buttons to the bottom of the tab-pane
+   display: flex;
+   justify-content: flex-end;
+   gap: 12px;
+   padding-top: 20px;
+ }
 
-/* Material Design rounded buttons */
-button[mat-raised-button] {
-  border-radius: 20px;
-  padding: 0 24px;
-}
+ /* Material Design rounded buttons */
+ button[mat-raised-button] {
+   border-radius: 20px;
+   padding: 0 24px;
+ }
 
  .dialog-container {
-  padding: 20px;
-  width: 100%;
-  box-sizing: border-box;
-  background-color: #f8f9fa;
-}
+   padding: 20px;
+   width: 100%;
+   box-sizing: border-box;
+   background-color: #f8f9fa;
+ }
 
-.tab-content {
-  padding: 24px 10px;
-  min-height: 320px;
-  display: flex;
-  flex-direction: column;
-}
+ .tab-content {
+   padding: 24px 10px;
+   min-height: 320px;
+   display: flex;
+   flex-direction: column;
+ }
 
-.grid-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-bottom: 10px;
-  width: 100%;
-}
+ .grid-row {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 20px;
+   margin-bottom: 10px;
+   width: 100%;
+ }
 
-.checkbox-col {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 8px;
-}
+ .checkbox-col {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   gap: 8px;
+ }
 
-.full-width {
-  width: 100%;
-  margin-bottom: 10px;
-}
+ .full-width {
+   width: 100%;
+   margin-bottom: 10px;
+ }
 
-.instruction {
-  font-size: 0.9rem;
-  color: #555;
-  margin-bottom: 15px;
-  border-left: 4px solid #3f51b5;
-  padding-left: 10px;
-}
+ .instruction {
+   font-size: 0.9rem;
+   color: #555;
+   margin-bottom: 15px;
+   border-left: 4px solid #3f51b5;
+   padding-left: 10px;
+ }
 
-mat-hint {
-  font-size: 0.75rem;
-}
+ mat-hint {
+   font-size: 0.75rem;
+ }
 
-::ng-deep .mat-mdc-tab-body-wrapper {
-  margin-top: 10px;
-}
-
-
-
-
-
-
-  // .tab-content {
-  //   padding: 20px 10px;
-  // }
-  
-  // /* Force the outline appearance to be clean */
-  // ::ng-deep .mat-mdc-form-field-focus-overlay {
-  //   background-color: transparent !important;
-  // }
-  
-  // .grid-row {
-  //   display: flex;
-  //   gap: 20px;
-  //   align-items: flex-start;
-  //   margin-bottom: 5px;
-  
-  //   mat-form-field {
-  //     flex: 2;
-  //   }
-  
-  //   .checkbox-group {
-  //     flex: 1;
-  //     display: flex;
-  //     flex-direction: column;
-  //     padding-top: 5px;
-      
-  //     mat-checkbox {
-  //       font-size: 13px;
-  //     }
-  //   }
-  // }
-  
-  // .full-width {
-  //   width: 100%;
-  //   display: block;
-  // }
-  
-  // /* Fix for the button being enabled */
-  // .action-buttons {
-  //   margin-top: 20px;
-  //   padding: 0;
-    
-  //   .cancel-btn {
-  //     color: #1a73e8;
-  //     font-weight: 500;
-  //   }
-  
-  //   .create-btn {
-  //     border-radius: 20px; /* Gives the rounded look from your screenshot */
-  //     padding: 0 24px;
-  //     background-color: #e0e0e0; // Default disabled color
-      
-  //     &:not([disabled]) {
-  //       background-color: #1a73e8; // Enabled color
-  //       color: white;
-  //     }
-  //   }
-  // }
-  
-  // /* Adjusting the height of textareas to match screenshot */
-  // textarea.mat-mdc-input-element {
-  //   resize: none;
-  // }
+ ::ng-deep .mat-mdc-tab-body-wrapper {
+   margin-top: 10px;
+ }

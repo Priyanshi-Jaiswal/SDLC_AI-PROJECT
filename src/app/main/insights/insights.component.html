@@ -28,17 +28,6 @@
           </mat-form-field>
 
         <div class="files-section">
-            <!-- <mat-nav-list class="file-list" *ngIf="!selectedDevice">
-                <ng-container *ngFor="let device of filteredDevices">
-                  <mat-list-item *ngFor="let file of device.files">
-                    <mat-checkbox
-                      [checked]="isSelectedFile(device.name + '/' + file)"
-                      (change)="toggleFileSelection(file, $event.checked, device.name)">
-                      {{ file }}
-                    </mat-checkbox>
-                  </mat-list-item>
-                </ng-container>
-            </mat-nav-list> -->
 
             <mat-nav-list class="file-list" *ngIf="selectedDevice">
                 <mat-list-item *ngFor="let file of filteredSelectedDeviceFiles">
@@ -67,11 +56,6 @@
                     <div class="log-area">{{ fileLog.logs }}</div>
                 </mat-tab>
             </mat-tab-group>
-          
-            <!-- <div class="log-actions">
-                <button mat-button color="primary" (click)="analyze()">Analyze</button>
-                <button mat-button color="accent" (click)="rca()">RCA</button>
-            </div> -->
           
             <div class="askMe">
                 <div class="project">

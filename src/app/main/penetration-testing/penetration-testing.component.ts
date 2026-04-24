@@ -1,285 +1,5 @@
-// import { Component } from '@angular/core';
-// import { AppService } from '../../app.service';
-
-// export interface Finding {
-//   vulnerability: string;
-//   severity: 'HIGH' | 'MEDIUM' | 'LOW' | 'INFO';
-//   port: string;
-//   service: string;
-//   evidence: string;
-//   description: string;
-//   fix: string;
-//   isExpanded?: boolean; 
-// }
-
-// @Component({
-//   selector: 'app-penetration-testing',
-//   templateUrl: './penetration-testing.component.html',
-//   styleUrls: ['./penetration-testing.component.scss']
-// })
-// export class PenetrationTestingComponent {
-//   targetType: string = 'Input';
-//   targetValue: string = '';
-//   activeTab: string = 'nmap'; 
-//   currentTarget: string = '';
-//   isLoading: boolean = false;
-
-//   results: Record<string, Finding[]> = {
-//     'nmap': [],
-//     'nikto': [],
-//     'whatweb': []
-//   };
-
-//   constructor(private appService: AppService) {}
-
-//   sendPayload(): void {
-//     if (!this.targetValue) return;
-    
-//     this.isLoading = true;
-//     this.appService.runScan(this.targetValue).subscribe({
-//       next: (response) => {
-//         console.log('Success:', response);
-//         // Accessing the first target result from the backend ordered list [cite: 47]
-//         const data = response.results[0]; 
-//         this.currentTarget = data.target; 
-        
-//         // Reset and Map results based on the 'tool' key in JSON 
-//         this.results = { nmap: [], nikto: [], whatweb: [] };
-        
-//         data.tools.forEach((toolData: any) => {
-//           const toolName = toolData.tool.toLowerCase();
-//           if (this.results[toolName]) {
-//             this.results[toolName] = toolData.vulnerabilities.map((v: any) => ({
-//               vulnerability: v.vuln_name, 
-//               severity: v.severity.toUpperCase(), 
-//               port: v.port, 
-//               service: v.service, 
-//               evidence: v.evidence, 
-//               description: v.description, 
-//               fix: v.fix, 
-//               isExpanded: false
-//             }));
-//           }
-//         });
-//         this.isLoading = false;
-//       },
-//       error: (err) => {
-//         console.error('Metatron Scan Error:', err);
-//         this.isLoading = false;
-//       }
-//     });
-//   }
-
-//   toggleRow(item: Finding): void {
-//     item.isExpanded = !item.isExpanded;
-//   }
-
-//   getSeverityClass(severity: string): string {
-//     return `badge-${severity.toLowerCase()}`;
-//   }
-// }
-
-
-
-
-
-
-
-
-
-/*
-import { Component } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { AppService } from '../../app.service';
-
-export interface ChatMessage {
-  role: 'user' | 'assistant';
-  content: string;
-}
-
-export interface Finding {
-  vulnerability: string;
-  severity: 'HIGH' | 'MEDIUM' | 'LOW' | 'INFO';
-  port: string;
-  service: string;
-  evidence: string;
-  description: string;
-  fix: string;
-  isExpanded?: boolean;
-  isSelected?: boolean; // New property for checkbox selection
-  
-  isChatOpen?: boolean;      // State for the chatbot
-  chatHistory?: ChatMessage[];
-}
-
-@Component({
-  selector: 'app-penetration-testing',
-  templateUrl: './penetration-testing.component.html',
-  styleUrls: ['./penetration-testing.component.scss']
-})
-export class PenetrationTestingComponent {
-  targetType: string = 'Input';
-  targetValue: string = '';
-  activeTab: string = 'nmap'; 
-  currentTarget: string = '';
-  isLoading: boolean = false;
-
-  results: Record<string, Finding[]> = {
-    'nmap': [],
-    'nikto': [],
-    'whatweb': []
-  };
-
-  constructor(private appService: AppService) {}
-
-  sendPayload(): void {
-    if (!this.targetValue) return;
-    this.isLoading = true;
-    this.appService.runScan(this.targetValue).subscribe({
-      next: (response) => {
-        const data = response.results[0]; 
-        this.currentTarget = data.target; 
-        this.results = { nmap: [], nikto: [], whatweb: [] };
-        
-        data.tools.forEach((toolData: any) => {
-          const toolName = toolData.tool.toLowerCase();
-          if (this.results[toolName]) {
-            this.results[toolName] = toolData.vulnerabilities.map((v: any) => ({
-              vulnerability: v.vuln_name, 
-              severity: v.severity.toUpperCase(), 
-              port: v.port, 
-              service: v.service, 
-              evidence: v.evidence, 
-              description: v.description, 
-              fix: v.fix, 
-              isExpanded: false,
-              isSelected: false // Initialize selection as false
-            }));
-          }
-        });
-        this.isLoading = false;
-      },
-      error: (err) => {
-        this.isLoading = false;
-      }
-    });
-  }
-
-  toggleRow(item: Finding): void {
-    // Check if the item is already expanded
-    const currentlyExpanded = item.isExpanded;
-  
-    // Collapse all rows in all tabs to ensure only one is open across the app
-    Object.keys(this.results).forEach(tab => {
-      this.results[tab].forEach(finding => {
-        finding.isExpanded = false;
-        finding.isChatOpen = false; // Also close chat when collapsing
-      });
-    });
-  
-    // Toggle the clicked item based on its previous state
-    item.isExpanded = !currentlyExpanded;
-  }
-
-  getSeverityClass(severity: string): string {
-    return `badge-${severity.toLowerCase()}`;
-  }
-
-  // Handle Select All logic
-  toggleAll(event: any): void {
-    const isChecked = event.target.checked;
-    this.results[this.activeTab].forEach(row => row.isSelected = isChecked);
-  }
-
-  private getSelectedDataForExport() {
-    const exportData: Record<string, Finding[]> = {};
-    let totalSelected = 0;
-
-    Object.keys(this.results).forEach(tool => {
-      const selectedInTool = this.results[tool].filter(r => r.isSelected);
-      if (selectedInTool.length > 0) {
-        exportData[tool] = selectedInTool;
-        totalSelected += selectedInTool.length;
-      }
-    });
-
-    return { exportData, totalSelected };
-  }
-
-  exportPDF(): void {
-    const { exportData, totalSelected } = this.getSelectedDataForExport();
-    
-    if (totalSelected === 0) {
-      alert('Please select at least one row from any tab to export.');
-      return;
-    }
-
-    console.log(`Exporting PDF for ${this.currentTarget}:`, exportData);
-    // Here you would pass exportData to your PDF generation utility
-  }
-
-  exportExcel(): void {
-    const { exportData, totalSelected } = this.getSelectedDataForExport();
-
-    if (totalSelected === 0) {
-      alert('Please select at least one row from any tab to export.');
-      return;
-    }
-
-    console.log(`Exporting Excel for ${this.currentTarget}:`, exportData);
-    // Here you would pass exportData to your Excel generation utility
-  }
-
-
-  toggleChat(item: Finding, event: MouseEvent): void {
-    event.stopPropagation();
-    item.isChatOpen = !item.isChatOpen;
-    if (item.isChatOpen && !item.chatHistory) {
-      item.chatHistory = [{ 
-        role: 'assistant', 
-        content: `I am ready to discuss the ${item.vulnerability} vulnerability. How can I help?` 
-      }];
-    }
-  }
-
-  sendMessage(item: Finding, input: HTMLInputElement): void {
-    const message = input.value.trim();
-    if (!message) return;
-
-    item.chatHistory?.push({ role: 'user', content: message });
-    input.value = '';
-
-    // Here you would call this.appService.askMe() with the row context
-    const payload = {
-      query: message,
-      context: {
-        vulnerability: item.vulnerability,
-        description: item.description,
-        evidence: item.evidence
-      }
-    };
-
-    this.appService.askMe(payload).subscribe((res: any) => {
-      item.chatHistory?.push({ role: 'assistant', content: res.response });
-    });
-  }
-}
-  */
-
-
-
-
-
-
-
-
-
-import { Component, OnInit } from '@angular/core';
-import { AppService } from '../../app.service';
-
-export interface ChatMessage {
-  role: 'user' | 'assistant';
-  content: string;
-}
 
 export interface Finding {
   vulnerability: string;
@@ -292,7 +12,8 @@ export interface Finding {
   isExpanded?: boolean;
   isSelected?: boolean;
   isChatOpen?: boolean;
-  chatHistory?: ChatMessage[];
+  isBotLoading?: boolean;
+  chatHistory?: { role: 'user' | 'assistant', content: string }[];
 }
 
 @Component({
@@ -301,6 +22,8 @@ export interface Finding {
   styleUrls: ['./penetration-testing.component.scss']
 })
 export class PenetrationTestingComponent implements OnInit {
+  @ViewChild('scrollMe') private myScrollContainer!: ElementRef;
+
   targetType: string = 'Input';
   targetValue: string = '';
   activeTab: string = 'nmap';
@@ -309,12 +32,7 @@ export class PenetrationTestingComponent implements OnInit {
   isLoading: boolean = false;
   isHistoryOpen: boolean = false;
 
-  results: Record<string, Finding[]> = {
-    'nmap': [],
-    'nikto': [],
-    'whatweb': []
-  };
-
+  results: Record<string, Finding[]> = { nmap: [], nikto: [], whatweb: [] };
   scanHistory: any[] = [];
 
   constructor(private appService: AppService) {}
@@ -323,39 +41,34 @@ export class PenetrationTestingComponent implements OnInit {
     this.loadHistory();
   }
 
-  // --- CORE API ACTIONS ---
+  // --- API Methods ---
+  loadHistory(): void {
+    this.appService.getMetatronHistory().subscribe(res => {
+      this.scanHistory = res.reports || [];
+    });
+  }
 
   sendPayload(): void {
     if (!this.targetValue) return;
     this.isLoading = true;
     this.appService.runScan(this.targetValue).subscribe({
-      next: (response) => {
-        this.currentReportId = response._id;
-        this.processScanData(response);
-        this.loadHistory(); // Refresh history list
+      next: (res) => {
+        this.currentReportId = res._id;
+        this.processScanData(res);
+        this.loadHistory();
         this.isLoading = false;
       },
       error: () => this.isLoading = false
-    });
-  }
-
-  loadHistory(): void {
-    this.appService.getMetatronHistory().subscribe({
-      next: (res) => this.scanHistory = res.reports,
-      error: (err) => console.error('History Error:', err)
     });
   }
 
   loadScanDetails(reportId: string): void {
     this.isLoading = true;
     this.isHistoryOpen = false;
-    this.appService.getMetatronReportById(reportId).subscribe({
-      next: (report) => {
-        this.currentReportId = report._id;
-        this.processScanData(report);
-        this.isLoading = false;
-      },
-      error: () => this.isLoading = false
+    this.appService.getMetatronReportById(reportId).subscribe(res => {
+      this.currentReportId = res._id;
+      this.processScanData(res);
+      this.isLoading = false;
     });
   }
 
@@ -364,17 +77,13 @@ export class PenetrationTestingComponent implements OnInit {
     this.currentTarget = targetResult.target;
     this.results = { nmap: [], nikto: [], whatweb: [] };
 
-    targetResult.tools.forEach((toolData: any) => {
-      const toolName = toolData.tool.toLowerCase();
+    targetResult.tools.forEach((t: any) => {
+      const toolName = t.tool.toLowerCase();
       if (this.results[toolName]) {
-        this.results[toolName] = toolData.vulnerabilities.map((v: any) => ({
+        this.results[toolName] = t.vulnerabilities.map((v: any) => ({
+          ...v,
           vulnerability: v.vuln_name,
           severity: v.severity.toUpperCase(),
-          port: v.port,
-          service: v.service,
-          evidence: v.evidence,
-          description: v.description,
-          fix: v.fix,
           isExpanded: false,
           isSelected: false,
           isChatOpen: false,
@@ -384,34 +93,14 @@ export class PenetrationTestingComponent implements OnInit {
     });
   }
 
-  // --- UI LOGIC ---
-
+  // --- UI Interactions ---
   toggleRow(item: Finding): void {
-    const isCurrentlyExpanded = item.isExpanded;
-    // Single-row expansion logic
-    Object.keys(this.results).forEach(key => {
-      this.results[key].forEach(f => { f.isExpanded = false; f.isChatOpen = false; });
-    });
-    item.isExpanded = !isCurrentlyExpanded;
-  }
-
-  toggleAll(event: any): void {
-    const isChecked = event.target.checked;
-    this.results[this.activeTab].forEach(row => row.isSelected = isChecked);
-  }
-
-  getSeverityClass(severity: string): string {
-    return `badge-${severity.toLowerCase()}`;
-  }
-
-  // --- CHAT LOGIC ---
-
-  toggleChat(item: Finding, event: MouseEvent): void {
-    event.stopPropagation();
-    item.isChatOpen = !item.isChatOpen;
-    if (item.isChatOpen && item.chatHistory?.length === 0) {
-      item.chatHistory.push({ role: 'assistant', content: `Analyzing ${item.vulnerability}. How can I assist?` });
-    }
+    const currentState = item.isExpanded;
+    // Single expansion logic
+    Object.keys(this.results).forEach(k => 
+      this.results[k].forEach(f => { f.isExpanded = false; f.isChatOpen = false; })
+    );
+    item.isExpanded = !currentState;
   }
 
   sendMessage(item: Finding, input: HTMLInputElement): void {
@@ -420,6 +109,8 @@ export class PenetrationTestingComponent implements OnInit {
   
     item.chatHistory?.push({ role: 'user', content: msg });
     input.value = '';
+    
+    item.isBotLoading = true; // Start Loading
   
     const payload = {
       report_id: this.currentReportId,
@@ -430,13 +121,25 @@ export class PenetrationTestingComponent implements OnInit {
   
     this.appService.metatronChat(payload).subscribe({
       next: (res) => {
-        item.chatHistory?.push({ role: 'assistant', content: res.answer });
+        // Format the response before pushing
+        const formattedAnswer = this.formatChatContent(res.answer);
+        item.chatHistory?.push({ role: 'assistant', content: formattedAnswer });
+        item.isBotLoading = false; // Stop Loading
       },
-      error: (err) => {
-        item.chatHistory?.push({ role: 'assistant', content: 'Error communicating with Metatron.' });
+      error: () => {
+        item.isBotLoading = false;
       }
     });
   }
+
+  formatChatContent(text: string): string {
+    if (!text) return '';
+    return text
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') // Handle Bold **text**
+      .replace(/\n/g, '<br>'); // Handle new lines for list-like look
+  }
+
+  getSeverityClass(s: string) { return `badge-${s.toLowerCase()}`; }
 
   private getSelectedVulnerabilities() {
     const selectedList: { tool: string, vuln_name: string }[] = [];
@@ -454,9 +157,8 @@ export class PenetrationTestingComponent implements OnInit {
     
     return selectedList;
   }
-
   
-  exportToPDF(): void {
+  exportPDF(): void {
     const selected = this.getSelectedVulnerabilities();
     if (selected.length === 0) {
       alert('Please select at least one vulnerability to export.');
@@ -481,7 +183,7 @@ export class PenetrationTestingComponent implements OnInit {
     });
   }
   
-  exportToExcel(): void {
+  exportExcel(): void {
     const selected = this.getSelectedVulnerabilities();
     if (selected.length === 0) {
       alert('Please select at least one vulnerability to export.');

@@ -39,12 +39,6 @@ export class ProjectsComponent implements OnInit {
     this.getProjectData();
   }
 
-  // getProjectData() {
-  //   this.appService.getProjectData().subscribe((result: any) => {
-  //     this.projectData = result["response"];
-  //   })
-  // }
-
 
   getProjectData() {
     this.appService.getProjectData().subscribe({
@@ -80,12 +74,7 @@ export class ProjectsComponent implements OnInit {
     const anchor = document.createElement('a');
     anchor.innerText = count;
     anchor.style.cursor = 'pointer';
-    
-    // Optional: Add styling to make it look clickable (blue/underline)
-    // anchor.style.color = '#007bff'; 
-    // anchor.style.textDecoration = 'underline'; 
 
-    // Handle the click event
     anchor.addEventListener('click', () => {
       this.router.navigate(['/userStory'], {
         queryParams: {
@@ -154,11 +143,6 @@ export class ProjectsComponent implements OnInit {
         },
         error: (err) => {
           console.error("Error creating project:", err);
-          // Optional: Show an alert here if needed
-          // alert("Failed to create project. See console for details.");
-          
-          // Even if it failed partially (like the Jira 500 error), 
-          // the project might still be in DB, so let's refresh anyway:
           this.getProjectData(); 
         }
       });
@@ -182,10 +166,6 @@ export class ProjectsComponent implements OnInit {
             "jiraProjectKey": res.jiraProject.key,
             "jiraProjectName": res.jiraProject.name
           }
-          // Use the _id of the single selected project
-          // this.appService.updateProject(obj, this.selectedRow[0]._id).subscribe(() => {
-          //   this.getProjectData();
-          // })
 
           this.appService.updateProject(obj, this.selectedRow[0]._id).subscribe({
             next: () => {

@@ -22,10 +22,6 @@ export class PromptsComponent implements AfterViewInit {
   public Object = Object;
 
   constructor(private appService: AppService) {
-    // const storedHistory = sessionStorage.getItem('chatHistory');
-    // if (storedHistory) {
-    //   this.chatHistory = JSON.parse(storedHistory);
-    // }
     if (sessionStorage.getItem('isFirstTimeLoad') == 'true') {
       window.location.reload();
       sessionStorage.setItem('isFirstTimeLoad', 'false');

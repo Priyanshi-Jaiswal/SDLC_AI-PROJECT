@@ -1,209 +1,5 @@
-<!-- <div class="genesis-main-container">
-    <div class="search-section">
-      <div class="search-bar">
-        <select [(ngModel)]="targetType" class="type-dropdown">
-            <option value="Input">Input Type</option>
-          <option value="IP">IP</option>
-          <option value="URL">URL</option>
-        </select>
-        <input type="text" [(ngModel)]="targetValue" placeholder="Enter target..." class="search-input">
-        <button (click)="sendPayload()" class="btn-primary" [disabled]="isLoading">
-          {{ isLoading ? 'Scanning...' : 'Scan Target' }}
-        </button>
-      </div>
-    </div>
-  
-    <div class="nav-header">
-      <nav class="tabs">
-        <button *ngFor="let tab of ['nmap', 'nikto', 'whatweb']" 
-                [class.active]="activeTab === tab" 
-                (click)="activeTab = tab">
-          {{ tab | uppercase }}
-        </button>
-      </nav>
-      <div class="target-info" *ngIf="currentTarget">
-        <span class="target-label">Target:</span>
-        <span class="target-name">{{ currentTarget }}</span>
-      </div>
-    </div>
-  
-    <div class="table-container">
-      <table class="results-table">
-        <thead>
-          <tr>
-            <th style="width: 20%">Vulnerability</th>
-            <th style="width: 10%">Severity</th>
-            <th style="width: 8%">Port</th>
-            <th style="width: 10%">Service</th>
-            <th style="width: 52%">Evidence</th>
-          </tr>
-        </thead>
-        <tbody>
-          <ng-container *ngFor="let item of results[activeTab]">
-            <tr class="main-row" (click)="toggleRow(item)" [class.expanded-bg]="item.isExpanded">
-              <td class="font-bold">{{ item.vulnerability }}</td>
-              <td><span [ngClass]="getSeverityClass(item.severity)">{{ item.severity }}</span></td>
-              <td>{{ item.port }}</td>
-              <td>{{ item.service }}</td>
-              <td class="evidence-cell">{{ item.evidence }}</td>
-            </tr>
-            
-            <tr *ngIf="item.isExpanded" class="detail-row">
-              <td colspan="5">
-                <div class="detail-wrapper">
-                  <div class="row-info">
-                    <label>Description</label>
-                    <p>{{ item.description }}</p>
-                  </div>
-                  <div class="row-info">
-                    <label>Fix</label>
-                    <div class="fix-container">
-                      <code>{{ item.fix }}</code>
-                    </div>
-                  </div>
-                </div>
-              </td>
-            </tr>
-          </ng-container>
-          <tr *ngIf="results[activeTab].length === 0 && !isLoading">
-            <td colspan="5" style="text-align: center; padding: 2rem; color: #94a3b8;">
-              No vulnerabilities found for {{ activeTab | uppercase }}.
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div> -->
-
-
-
-
-
-
-
-
-
-  <!-- <div class="genesis-main-container">
-    <div class="search-section">
-      <div class="search-bar">
-        <select [(ngModel)]="targetType" class="type-dropdown">
-          <option value="Input">Input Type</option>
-          <option value="IP">IP</option>
-          <option value="URL">URL</option>
-        </select>
-        <input type="text" [(ngModel)]="targetValue" placeholder="Enter target..." class="search-input">
-        <button (click)="sendPayload()" class="btn-primary" [disabled]="isLoading">
-          {{ isLoading ? 'Scanning...' : 'Scan Target' }}
-        </button>
-      </div>
-    </div>
-  
-    <div class="nav-header">
-      <nav class="tabs">
-        <button *ngFor="let tab of ['nmap', 'nikto', 'whatweb']" 
-                [class.active]="activeTab === tab" 
-                (click)="activeTab = tab">
-          {{ tab | uppercase }}
-        </button>
-      </nav>
-      <div class="header-right" *ngIf="currentTarget">
-        <div class="target-info">
-          <span class="target-label">Target:</span>
-          <span class="target-name">{{ currentTarget }}</span>
-        </div>
-        <div class="export-actions">
-          <button class="export-btn pdf" (click)="exportPDF()">
-            <i class="fas fa-file-pdf"></i> PDF
-          </button>
-          <button class="export-btn excel" (click)="exportExcel()">
-            <i class="fas fa-file-excel"></i> Excel
-          </button>
-        </div>
-      </div>
-    </div>
-  
-    <div class="table-container">
-      <table class="results-table">
-        <thead>
-          <tr>
-            <th style="width: 40px">
-              <input type="checkbox" (change)="toggleAll($event)">
-            </th>
-            <th style="width: 18%">Vulnerability</th>
-            <th style="width: 10%">Severity</th>
-            <th style="width: 8%">Port</th>
-            <th style="width: 10%">Service</th>
-            <th style="width: 49%">Evidence</th>
-          </tr>
-        </thead>
-        <tbody>
-          <ng-container *ngFor="let item of results[activeTab]">
-            <tr class="main-row" [class.expanded-bg]="item.isExpanded">
-              <td (click)="$event.stopPropagation()">
-                <input type="checkbox" [(ngModel)]="item.isSelected">
-              </td>
-              <td (click)="toggleRow(item)" class="font-bold">{{ item.vulnerability }}</td>
-              <td (click)="toggleRow(item)"><span [ngClass]="getSeverityClass(item.severity)">{{ item.severity }}</span></td>
-              <td (click)="toggleRow(item)">{{ item.port }}</td>
-              <td (click)="toggleRow(item)">{{ item.service }}</td>
-              <td (click)="toggleRow(item)" class="evidence-cell">{{ item.evidence }}</td>
-            </tr>
-
-            <tr *ngIf="item.isExpanded" class="detail-row">
-                <td colspan="6">
-                  <div class="detail-wrapper" [class.chat-active]="item.isChatOpen">
-                    <div class="info-content">
-                      <div class="row-info">
-                        <label>Description</label>
-                        <p>{{ item.description }}</p>
-                      </div>
-                      <div class="row-info">
-                        <label>Fix / Recommendation</label>
-                        <div class="fix-container"><code>{{ item.fix }}</code></div>
-                      </div>
-                    </div>
-              
-                    <div class="chat-window" *ngIf="item.isChatOpen">
-                      <div class="chat-header">
-                        <span>Genesis AI Bot</span>
-                        <button (click)="toggleChat(item, $event)">×</button>
-                      </div>
-                      <div class="chat-body">
-                        <div *ngFor="let msg of item.chatHistory" [ngClass]="msg.role">
-                          {{ msg.content }}
-                        </div>
-                      </div>
-                      <div class="chat-footer">
-                        <input #chatInput (keyup.enter)="sendMessage(item, chatInput)" placeholder="Ask about this vuln...">
-                        <button (click)="sendMessage(item, chatInput)">Send</button>
-                      </div>
-                    </div>
-              
-                    <button class="bot-trigger"*ngIf="!item.isChatOpen" (click)="toggleChat(item, $event)">
-                      <i class="fas fa-robot"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-
-          </ng-container>
-          <tr *ngIf="results[activeTab].length === 0 && !isLoading">
-            <td colspan="6" style="text-align: center; padding: 2rem; color: #94a3b8;">
-              No vulnerabilities found for {{ activeTab | uppercase }}.
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div> -->
-
-
-
-
-
-
-
   <div class="genesis-main-container">
+  
     <div class="search-section">
       <div class="search-bar">
         <select [(ngModel)]="targetType" class="type-dropdown">
@@ -211,36 +7,32 @@
           <option value="IP">IP</option>
           <option value="URL">URL</option>
         </select>
-        <input type="text" [(ngModel)]="targetValue" placeholder="Enter target..." class="search-input">
+        <input type="text" [(ngModel)]="targetValue" placeholder="Enter Target Address..." class="search-input">
         <button (click)="sendPayload()" class="btn-primary" [disabled]="isLoading">
           {{ isLoading ? 'Scanning...' : 'Scan Target' }}
         </button>
-        <button (click)="isHistoryOpen = true" class="btn-history" matTooltip="Scan History">
+        <button class="btn-history" (click)="isHistoryOpen = true" matTooltip="History">
           <i class="fas fa-history"></i>
         </button>
       </div>
     </div>
   
     <div class="nav-header">
-      <nav class="tabs">
+      <div class="tabs">
         <button *ngFor="let tab of ['nmap', 'nikto', 'whatweb']" 
-                [class.active]="activeTab === tab" 
-                (click)="activeTab = tab">
+                [class.active]="activeTab === tab" (click)="activeTab = tab">
           {{ tab | uppercase }}
         </button>
-      </nav>
+      </div>
       <div class="header-right" *ngIf="currentTarget">
-        <div class="target-info">
-          <span class="target-label">Target:</span>
-          <span class="target-name">{{ currentTarget }}</span>
-        </div>
+        <span class="target-name">Target: {{ currentTarget }}</span>
         <div class="export-actions">
-          <button class="export-btn pdf" (click)="exportToPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
-          <button class="export-btn excel" (click)="exportToExcel()"><i class="fas fa-file-excel"></i> Excel</button>
+          <button class="export-btn pdf" (click)="exportPDF()">PDF</button>
+          <button class="export-btn excel" (click)="exportExcel()">Excel</button>
         </div>
       </div>
     </div>
-  
+
     <div class="history-drawer" [class.open]="isHistoryOpen">
       <div class="drawer-header">
         <h3>Scan History</h3>
@@ -258,38 +50,39 @@
     </div>
     <div class="drawer-backdrop" *ngIf="isHistoryOpen" (click)="isHistoryOpen = false"></div>
   
+  
     <div class="table-container">
       <table class="results-table">
         <thead>
           <tr>
-            <th style="width: 40px"><input type="checkbox" (change)="toggleAll($event)"></th>
-            <th style="width: 18%">Vulnerability</th>
-            <th style="width: 10%">Severity</th>
-            <th style="width: 8%">Port</th>
-            <th style="width: 10%">Service</th>
+            <th style="width: 50px"></th>
+            <th style="width: 25%">Vulnerability</th>
+            <th style="width: 12%">Severity</th>
+            <th style="width: 10%">Port</th>
+            <th style="width: 12%">Service</th>
             <th>Evidence</th>
           </tr>
         </thead>
         <tbody>
           <ng-container *ngFor="let item of results[activeTab]">
             <tr class="main-row" [class.expanded-bg]="item.isExpanded">
-              <td><input type="checkbox" [(ngModel)]="item.isSelected" (click)="$event.stopPropagation()"></td>
-              <td (click)="toggleRow(item)" class="font-bold">{{ item.vulnerability }}</td>
+              <td style="text-align: center;"><input type="checkbox" [(ngModel)]="item.isSelected" (click)="$event.stopPropagation()"></td>
+              <td (click)="toggleRow(item)"><strong>{{ item.vulnerability }}</strong></td>
               <td (click)="toggleRow(item)"><span [ngClass]="getSeverityClass(item.severity)">{{ item.severity }}</span></td>
-              <td (click)="toggleRow(item)">{{ item.port }}</td>
+              <td (click)="toggleRow(item)"><code>{{ item.port }}</code></td>
               <td (click)="toggleRow(item)">{{ item.service }}</td>
               <td (click)="toggleRow(item)" class="evidence-cell">{{ item.evidence }}</td>
             </tr>
-            
-            <tr *ngIf="item.isExpanded" class="detail-row">
-              <td colspan="6">
+  
+            <tr *ngIf="item.isExpanded">
+              <td colspan="6" class="no-padding">
                 <div class="detail-wrapper" [class.chat-active]="item.isChatOpen">
                   <div class="info-content">
-                    <div class="row-info">
+                    <div class="info-group">
                       <label>Description</label>
                       <p>{{ item.description }}</p>
                     </div>
-                    <div class="row-info">
+                    <div class="info-group">
                       <label>Fix / Recommendation</label>
                       <div class="fix-container"><code>{{ item.fix }}</code></div>
                     </div>
@@ -297,19 +90,28 @@
   
                   <div class="chat-window" *ngIf="item.isChatOpen">
                     <div class="chat-header">
-                      <span>Genesis AI Assistant</span>
-                      <button (click)="toggleChat(item, $event)">×</button>
+                      <span>Metatron AI Bot</span>
+                      <button (click)="item.isChatOpen = false">&times;</button>
                     </div>
-                    <div class="chat-body">
-                      <div *ngFor="let m of item.chatHistory" [ngClass]="m.role">{{ m.content }}</div>
+
+                    <div class="chat-body" #scrollMe [scrollTop]="scrollMe.scrollHeight">
+                      <div *ngFor="let m of item.chatHistory" [ngClass]="m.role">
+                        <div [innerHTML]="m.content"></div>
+                      </div>
+                    
+                      <div class="chat-loading" *ngIf="item.isBotLoading">
+                        <div class="dot-typing">
+                          <span></span><span></span><span></span>
+                        </div>
+                      </div>
                     </div>
                     <div class="chat-footer">
-                      <input #chatBox (keyup.enter)="sendMessage(item, chatBox)" placeholder="Ask Metatron...">
-                      <button (click)="sendMessage(item, chatBox)">Send</button>
+                      <input #box (keyup.enter)="sendMessage(item, box)" placeholder="Ask about this vulnerability...">
+                      <button (click)="sendMessage(item, box)">Send</button>
                     </div>
                   </div>
   
-                  <button class="bot-trigger" *ngIf="!item.isChatOpen" (click)="toggleChat(item, $event)">
+                  <button class="bot-trigger" *ngIf="!item.isChatOpen" (click)="item.isChatOpen = true">
                     <i class="fas fa-robot"></i>
                   </button>
                 </div>

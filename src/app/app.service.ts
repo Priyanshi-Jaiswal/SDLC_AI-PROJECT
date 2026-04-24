@@ -653,15 +653,6 @@ export class AppService {
     return this.http.post<GenerateIacFileResponse>(url, body);
   }
 
-  // saveFile(fullPathInProject: string, fileContent: string): Observable<any> {
-  //   const url = `${this.baseUrl}/iac/save-file`; 
-  //   const body = {
-  //     path: fullPathInProject,
-  //     content: fileContent
-  //   };
-  //   return this.http.post(url, body);
-  // }
-
   saveFile(projectRootName: string, fullPathInProject: string, fileContent: string): Observable<any> {
     const url = `${this.baseUrl}/iac/save`;
     const body = {
@@ -671,20 +662,6 @@ export class AppService {
     };
     return this.http.post(url, body);
   }
-
-  // saveGeneratedFile(
-  //   projectRootName: string,
-  //   fullPathInProject: string,
-  //   fileContent: string
-  // ): Observable<any> {
-  //   const url = `${this.baseUrl}/iac/save`; 
-  //   const body = {
-  //     project: projectRootName, 
-  //     path: fullPathInProject,
-  //     content: fileContent
-  //   };
-  //   return this.http.post(url, body);
-  // }
 
   saveGeneratedFile(project: string, path: string, content: string): Observable<any> {
     return this.saveFile(project, path, content);
@@ -712,48 +689,6 @@ export class AppService {
     const url = `${this.baseUrl}/projects/git`;
     return this.http.post<GitDirectoryNode>(url, projectData);
   }
-
-  // createProjectFromGit(projectData: any): Observable<GitDirectoryNode> {
-  //   const url = `${this.baseUrl}/projects/git`;
-  //   const body = {
-  //     title: projectData.project_name,
-  //     description: projectData.project_description,
-  //     url: projectData.git_url,
-  //     user: projectData.git_username,
-  //     token: projectData.git_token
-  //   };
-  //   return this.http.post<GitDirectoryNode>(url, body);
-  // }
-
-  // createFolder(parentDirectoryPath: string, folderName: string): Observable<BackendMessageResponse> {
-  //   const url = `${this.baseUrl}/iac/folder`;
-  //   const body: CreateFolderRequest = {
-  //     parent_directory_path: parentDirectoryPath,
-  //     folder_name: folderName
-  //   };
-  //   console.log('AppService: Sending createFolder request with body:', body);
-  //   return this.http.post<BackendMessageResponse>(url, body);
-  // }
-
-  // createFile(parentDirectoryPath: string, fileName: string, content: string = ''): Observable<BackendMessageResponse> {
-  //   const url = `${this.baseUrl}/iac/file`;
-  //   const body: CreateFileRequest = {
-  //     parent_directory_path: parentDirectoryPath,
-  //     file_name: fileName,
-  //     content: content
-  //   };
-  //   console.log('AppService: Sending createFile request with body:', body);
-  //   return this.http.post<BackendMessageResponse>(url, body);
-  // }
-
-  // deleteItem(itemPath: string): Observable<BackendMessageResponse> {
-  //   const url = `${this.baseUrl}/iac/item`;
-  //   const body: DeleteItemRequest = {
-  //     item_path: itemPath
-  //   };
-  //   console.log('AppService: Sending deleteItem request with body:', body);
-  //   return this.http.request<BackendMessageResponse>('delete', url, { body: body });
-  // }
 
   createFolder(parentPath: string, name: string): Observable<any> {
     return this.http.post(`${this.baseUrl}/iac/folder`, {
@@ -789,28 +724,6 @@ export class AppService {
       map(response => response.structure || [])
     );
   }
-
-  // cloneProject(data: any): Observable<any> {
-  //   // Matches the URL in your Section 9 Blueprint
-  //   return this.http.post<any>(`${this.baseUrl}/iac/project/clone`, {
-  //     git_url: data.gitUrl,
-  //     local_workspace_name: data.projectName,
-  //     github_username: data.username,
-  //     personal_access_token: data.token
-  //   });
-  // }
-
-  // createNewProject(data: any): Observable<any> {
-  //   return this.http.post<any>(`${this.baseUrl}/iac/project/new`, {
-  //     project_name: data.projectName,
-  //     description: data.projectDescription || 'Created via Genesis 2.0',
-  //     visibility: data.isPrivate ? 'private' : 'public',
-  //     github_username: data.username,
-  //     personal_access_token: data.token
-  //   });
-  // }
-
-  // app.service.ts
 
   // Clone Existing
   cloneProject(data: any): Observable<any> {
