@@ -758,18 +758,19 @@ export class AppService {
     return this.http.get(`${this.baseUrl}/metatron/reports/${reportId}`);
   }
 
-  exportSelectedPDF(payload: any): Observable<Blob> {
-    const url = `${this.baseUrl}/metatron/export/pdf`;
-    return this.http.post(url, payload, { responseType: 'blob' });
+  exportSelectedPDF(payload: { report_id: string, vuln_ids: string[] }): Observable<Blob> {
+    return this.http.post(`${this.baseUrl}/metatron/export/pdf`, payload, { responseType: 'blob' });
   }
 
-  exportSelectedExcel(payload: any): Observable<Blob> {
-    const url = `${this.baseUrl}/metatron/export/excel`;
-    return this.http.post(url, payload, { responseType: 'blob' });
+  exportSelectedExcel(payload: { report_id: string, vuln_ids: string[] }): Observable<Blob> {
+    return this.http.post(`${this.baseUrl}/metatron/export/excel`, payload, { responseType: 'blob' });
   }
 
-  metatronChat(payload: { report_id: string, tool: string, vuln_name: string, message: string }): Observable<any> {
-    const url = `${this.baseUrl}/metatron/chat`;
-    return this.http.post<any>(url, payload);
+  metatronChat(payload: { report_id: string, vuln_id: string, message: string }): Observable<any> {
+    return this.http.post(`${this.baseUrl}/metatron/chat`, payload);
+  }
+
+  getChatHistory(reportId: string, vulnId: string): Observable<any> {
+    return this.http.get(`${this.baseUrl}/metatron/chat/history/${vulnId}?report_id=${reportId}`);
   }
 }

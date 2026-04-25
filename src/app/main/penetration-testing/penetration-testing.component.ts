@@ -2,6 +2,7 @@ import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { AppService } from '../../app.service';
 
 export interface Finding {
+  vuln_id: string;
   vulnerability: string;
   severity: 'HIGH' | 'MEDIUM' | 'LOW' | 'INFO';
   port: string;
@@ -44,7 +45,10 @@ export class PenetrationTestingComponent implements OnInit {
   // --- API Methods ---
   loadHistory(): void {
     this.appService.getMetatronHistory().subscribe(res => {
-      this.scanHistory = res.reports || [];
+      // Sort by timestamp in descending order (Newest first)
+      this.scanHistory = res.reports.sort((a: any, b: any) => {
+        return new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime();
+      });
     });
   }
 
@@ -76,21 +80,64 @@ export class PenetrationTestingComponent implements OnInit {
     const targetResult = data.results[0];
     this.currentTarget = targetResult.target;
     this.results = { nmap: [], nikto: [], whatweb: [] };
-
-    targetResult.tools.forEach((t: any) => {
-      const toolName = t.tool.toLowerCase();
+  
+    targetResult.tools.forEach((tool: any) => {
+      const toolName = tool.tool.toLowerCase();
       if (this.results[toolName]) {
-        this.results[toolName] = t.vulnerabilities.map((v: any) => ({
+        this.results[toolName] = tool.vulnerabilities.map((v: any) => ({
           ...v,
+          vuln_id: v.vuln_id, // CRITICAL: Ensure this is mapped
           vulnerability: v.vuln_name,
           severity: v.severity.toUpperCase(),
           isExpanded: false,
           isSelected: false,
           isChatOpen: false,
-          chatHistory: []
+          chatHistory: [] // Initialize as empty
         }));
       }
     });
+  }
+
+  formatChat(text: string): string {
+    if (!text) return '';
+    return text
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+  }
+
+  toggleChat(item: Finding, event: MouseEvent): void {
+    event.stopPropagation();
+    item.isChatOpen = !item.isChatOpen;
+  
+    // Only fetch history if the chat is being opened and the history is currently empty
+    if (item.isChatOpen && (!item.chatHistory || item.chatHistory.length === 0)) {
+      item.isBotLoading = true;
+      
+      this.appService.getChatHistory(this.currentReportId, item.vuln_id).subscribe({
+        next: (res) => {
+          if (res.history && res.history.length > 0) {
+            // Map backend history format to frontend message format
+            item.chatHistory = res.history.flatMap((h: any) => [
+              { role: 'user', content: h.question },
+              { role: 'assistant', content: this.formatChat(h.answer) }
+            ]);
+          } else {
+            // Default starting message if no history exists in DB
+            item.chatHistory = [{ 
+              role: 'assistant', 
+              content: `Hello! I'm Metatron. I can help you understand the **${item.vulnerability}** vulnerability found on port **${item.port}**. What would you like to know?` 
+            }];
+          }
+          item.isBotLoading = false;
+        },
+        error: (err) => {
+          console.error("Chat History Error:", err);
+          item.isBotLoading = false;
+          // Fallback message
+          item.chatHistory = [{ role: 'assistant', content: "Error loading conversation history." }];
+        }
+      });
+    }
   }
 
   // --- UI Interactions ---
@@ -109,26 +156,18 @@ export class PenetrationTestingComponent implements OnInit {
   
     item.chatHistory?.push({ role: 'user', content: msg });
     input.value = '';
-    
-    item.isBotLoading = true; // Start Loading
+    item.isBotLoading = true;
   
-    const payload = {
+    this.appService.metatronChat({
       report_id: this.currentReportId,
-      tool: this.activeTab,
-      vuln_name: item.vulnerability,
+      vuln_id: item.vuln_id,
       message: msg
-    };
-  
-    this.appService.metatronChat(payload).subscribe({
+    }).subscribe({
       next: (res) => {
-        // Format the response before pushing
-        const formattedAnswer = this.formatChatContent(res.answer);
-        item.chatHistory?.push({ role: 'assistant', content: formattedAnswer });
-        item.isBotLoading = false; // Stop Loading
-      },
-      error: () => {
+        item.chatHistory?.push({ role: 'assistant', content: this.formatChat(res.answer) });
         item.isBotLoading = false;
-      }
+      },
+      error: () => item.isBotLoading = false
     });
   }
 
@@ -157,54 +196,36 @@ export class PenetrationTestingComponent implements OnInit {
     
     return selectedList;
   }
+
+  export(type: 'pdf' | 'excel'): void {
+    const selectedIds: string[] = [];
+    
+    // Aggregate vuln_id from all tabs
+    Object.keys(this.results).forEach(k => {
+      this.results[k].forEach(f => {
+        if (f.isSelected) selectedIds.push(f.vuln_id);
+      });
+    });
   
-  exportPDF(): void {
-    const selected = this.getSelectedVulnerabilities();
-    if (selected.length === 0) {
-      alert('Please select at least one vulnerability to export.');
-      return;
-    }
+    if (!selectedIds.length) return alert("Select vulnerabilities first.");
   
-    const payload = {
-      report_id: this.currentReportId,
-      vulnerabilities: selected
+    const payload = { 
+      report_id: this.currentReportId, 
+      vuln_ids: selectedIds 
     };
   
-    this.appService.exportSelectedPDF(payload).subscribe({
-      next: (blob) => {
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Metatron_Selected_Report_${this.currentReportId}.pdf`;
-        a.click();
-        window.URL.revokeObjectURL(url);
-      },
-      error: (err) => console.error('PDF Export Error:', err)
+    const request = type === 'pdf' ? 
+      this.appService.exportSelectedPDF(payload) : 
+      this.appService.exportSelectedExcel(payload);
+  
+    request.subscribe(blob => {
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Metatron_Report_${this.currentReportId}.${type === 'pdf' ? 'pdf' : 'xlsx'}`;
+      a.click();
+      window.URL.revokeObjectURL(url);
     });
   }
   
-  exportExcel(): void {
-    const selected = this.getSelectedVulnerabilities();
-    if (selected.length === 0) {
-      alert('Please select at least one vulnerability to export.');
-      return;
-    }
-  
-    const payload = {
-      report_id: this.currentReportId,
-      vulnerabilities: selected
-    };
-  
-    this.appService.exportSelectedExcel(payload).subscribe({
-      next: (blob) => {
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Metatron_Selected_Report_${this.currentReportId}.xlsx`;
-        a.click();
-        window.URL.revokeObjectURL(url);
-      },
-      error: (err) => console.error('Excel Export Error:', err)
-    });
-  }
 }
